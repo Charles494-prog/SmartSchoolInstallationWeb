@@ -154,3 +154,9 @@ section > .wrap { position: relative; z-index: 1; }
     .cl-deco, .cl-deco.cl-in { opacity: .9; animation: none !important; transition: none; }
     .cl-done, .cl-hov .cl-done:hover, .cl-done:active { transition: none !important; translate: none !important; rotate: none !important; }
 }
+
+/* headings that sit directly on top of cards: keep the pen underline clear of the first card */
+.cl-mark { z-index: 1; }
+#faq h2, #install .sub-title, #faq .section-lead { position: relative; z-index: 1; }
+#faq h2 + .accordion, #faq h2 + .section-lead { margin-top: 1.75rem; }
+#install .sub-title + .accordion { margin-top: 1.5rem; }

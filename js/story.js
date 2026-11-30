@@ -116,11 +116,21 @@
     const seg = $('.seg'); const fig = $('.net-fig');
     if (seg && fig) {
         seg.dataset.mode = 'lan';
+        let netT;
         seg.addEventListener('click', (e) => {
             const b = e.target.closest('[data-net]'); if (!b) return;
             const m = b.dataset.net;
-            seg.dataset.mode = m; fig.dataset.mode = m;
+            if (seg.dataset.mode === m) return;
+            seg.dataset.mode = m;
             $$('[data-net]', seg).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            clearTimeout(netT);
+            fig.classList.remove('sk-doodle', 'sk-rub');
+            if (reduce) { fig.dataset.mode = m; return; }
+            void fig.getBoundingClientRect(); // restart animations
+            if (m === 'online') { fig.dataset.mode = m; fig.classList.add('sk-doodle'); return; }
+            // Back to LAN: the eraser rubs the Online doodles out, then they are hidden.
+            fig.dataset.mode = 'online'; fig.classList.add('sk-rub');
+            netT = setTimeout(() => { fig.dataset.mode = 'lan'; fig.classList.remove('sk-rub'); }, 800);
         });
     }
 

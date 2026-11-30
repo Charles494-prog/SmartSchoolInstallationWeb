@@ -193,8 +193,6 @@ thead th { background: var(--kraft-deep); color: var(--ink); }
 .seg { background: var(--sheet); border-color: var(--line); border-radius: 4px; }
 .seg button { border-radius: 3px; font-family: var(--font); }
 .seg-ind { background: var(--board); box-shadow: none; border-radius: 3px; }
-.net-fig .links path, .net-fig .node rect, .net-fig .node path { stroke: var(--board); }
-.net-fig .lbl { font-family: var(--hand); fill: var(--red-pen); font-weight: 700; }
 
 .nw-tabs button { border-radius: 3px; font-family: var(--font); }
 .nw-tabs button[aria-selected="true"] { background: var(--board); color: var(--chalk); }
@@ -237,10 +235,6 @@ section[id], [id="top"] { scroll-margin-top: 84px; }
 /* network picture */
 .cloud path { fill: var(--kraft); stroke: var(--board); }
 .home path, .home rect { fill: var(--pad); }
-.net-fig .lbl { font-size: 16px; }
-.net-fig .online-only.lbl { transform: translateY(-6px); }
-.net-fig .rings circle { stroke: var(--kraft-deep); }
-.net-fig .scr { fill: var(--kraft-deep); }
 
 /* ---------- What's new: tags for added / coming ---------- */
 .nw-added .nw-tag { color: var(--board); }

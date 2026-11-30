@@ -234,32 +234,74 @@ h2 { font-size: clamp(30px, 4.6vw, 48px); }
 .seg button[aria-pressed="true"] { color: #fff; }
 .seg-ind { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 12px; background: var(--indigo); box-shadow: 0 6px 18px -4px rgb(36 57 47 / .6); transition: transform .45s var(--ease); }
 .seg[data-mode="online"] .seg-ind { transform: translateX(100%); }
-.net-fig { margin: 28px 0 0; padding: clamp(12px, 3vw, 28px); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
-.net-fig svg { width: 100%; height: auto; }
-.net-fig figcaption { margin-top: 12px; color: var(--ink-soft); }
-.rings circle { fill: none; stroke: var(--indigo); stroke-width: 2; transform-box: fill-box; transform-origin: center; opacity: 0; }
-.net-fig.in .rings circle { animation: ring-out 3.6s ease-out infinite; }
-.net-fig.in .rings circle:nth-child(2) { animation-delay: 1.2s; } .net-fig.in .rings circle:nth-child(3) { animation-delay: 2.4s; }
-@keyframes ring-out { from { opacity: .7; transform: scale(.6); } to { opacity: 0; transform: scale(3.2); } }
-.links path { fill: none; stroke: var(--indigo); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
-.links.online-only path { stroke: var(--teal); }
-.draw path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.net-fig.in #m-lines .draw path { animation: draw 1.1s var(--ease) both; }
+/* Hand-drawn sketch on notebook paper: wobble filter on strokes, hatching fills, Kalam labels. */
+.net-fig { --sk-ink: var(--ink, #2b2118); --sk-pen: var(--red-pen, #b2382f); --sk-blue: #2f5f8f; --sk-ease: cubic-bezier(.23, 1, .32, 1);
+    position: relative; margin: 28px 0 0; padding: clamp(14px, 3vw, 30px) clamp(12px, 3vw, 28px) clamp(14px, 3vw, 24px) clamp(30px, 6vw, 64px);
+    background-color: var(--sheet, #fffdf6);
+    background-image: linear-gradient(90deg, transparent calc(clamp(22px, 4.6vw, 48px) - 1px), var(--pad-margin, rgb(196 72 62 / .35)) calc(clamp(22px, 4.6vw, 48px) - 1px) clamp(22px, 4.6vw, 48px), transparent clamp(22px, 4.6vw, 48px)),
+        repeating-linear-gradient(180deg, transparent 0 27px, var(--pad-rule, rgb(80 120 170 / .16)) 27px 28px);
+    border: 1px solid var(--line); border-radius: 3px; box-shadow: var(--shadow); }
+.net-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.net-fig figcaption { margin-top: 12px; color: var(--ink-soft); font-family: var(--hand, 'Kalam', cursive); font-size: 1.1rem; line-height: 1.5; }
+
+.net-fig .links path { fill: none; stroke: var(--sk-ink); stroke-width: 3; stroke-dasharray: 1.5 10; stroke-linecap: round; }
+.net-fig .links.online-only path { stroke: var(--sk-blue); }
+.net-fig .draw path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.net-fig.in #m-lines .draw path { animation: sk-draw 1.1s var(--sk-ease) both; }
 .net-fig.in #m-lines .draw path:nth-child(2) { animation-delay: .2s; } .net-fig.in #m-lines .draw path:nth-child(3) { animation-delay: .4s; } .net-fig.in #m-lines .draw path:nth-child(4) { animation-delay: .6s; }
-.net-fig[data-mode="online"].in #m-online .draw path { animation: draw 1.2s var(--ease) both; }
-.net-fig[data-mode="online"].in #m-online .draw path:nth-child(2) { animation-delay: .9s; }
-.node rect, .node path { fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-.node.pc rect:first-child { fill: var(--indigo); stroke: var(--indigo); }
-.node.pc .scr { fill: #e7d8bb; stroke: none; }
-.node.dev { transform-box: fill-box; transform-origin: center; }
-.net-fig.in .node.dev { animation: pop .5s calc(var(--d) + .4s) var(--ease) both; }
-.cloud path { fill: color-mix(in srgb, var(--teal) 18%, var(--card)); stroke: var(--teal); }
-.home path, .home rect { stroke: var(--amber); fill: color-mix(in srgb, var(--amber) 15%, var(--card)); }
-.lbl { font: 800 18px var(--font); fill: var(--ink); }
-.online-only { transition: opacity .5s; }
+@keyframes sk-draw { from { stroke-dashoffset: 1; } }
+
+.net-fig .node rect, .net-fig .node path { fill: none; stroke: var(--sk-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.net-fig .node .hatch { fill: url(#sk-hatch-x); stroke-width: 2; }
+.net-fig .node.pc .scr { fill: var(--pad, #fbf4cf); stroke-width: 1.8; }
+.net-fig .node .scr-line { stroke-width: 1.4; opacity: .7; fill: url(#sk-hatch); }
+.net-fig .node.dev { transform-box: fill-box; transform-origin: center; }
+.net-fig.in .node.dev { animation: pop .5s calc(var(--d) + .4s) var(--sk-ease) both; }
+.net-fig .node .fill { stroke: none; fill: url(#sk-hatch); }
+.net-fig .cloud .ink { stroke: var(--sk-blue); }
+.net-fig .ink { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.net-fig .ink2 { stroke-width: 1.4; opacity: .55; }
+.net-fig .lbl { font-family: var(--hand, 'Kalam', cursive); font-weight: 700; font-size: 20px; fill: var(--sk-pen); }
+
+/* LAN / Online visibility */
 .net-fig[data-mode="lan"] .online-only, .net-fig[data-mode="online"] .lan-only { opacity: 0; }
+.net-fig .lan-only { transition: opacity .3s; }
 .net-fig figcaption .online-only, .net-fig figcaption .lan-only { display: block; }
 .net-fig[data-mode="lan"] figcaption .online-only, .net-fig[data-mode="online"] figcaption .lan-only { display: none; }
+
+/* doodle in (only after the user switches, so the first paint is calm) */
+.net-fig.sk-doodle #m-online .draw path { animation: sk-draw .7s var(--sk-ease) both; }
+.net-fig.sk-doodle #m-online .draw path:nth-child(2) { animation-delay: 1s; }
+.net-fig.sk-doodle .cloud .ink { animation: sk-draw .55s ease-out .45s both; }
+.net-fig.sk-doodle .cloud .ink2 { animation-delay: .8s; }
+.net-fig.sk-doodle .home .ink { animation: sk-draw .5s ease-out 1.45s both; }
+.net-fig.sk-doodle .home .ink:nth-of-type(3) { animation-delay: 1.75s; }
+.net-fig.sk-doodle .home .ink2 { animation-delay: 1.9s; }
+.net-fig.sk-doodle .cloud .fill { animation: sk-fade .35s ease-out .9s both; }
+.net-fig.sk-doodle .home .fill { animation: sk-fade .35s ease-out 1.9s both; }
+.net-fig.sk-doodle text.on-b { animation: sk-letter .45s steps(8, end) .95s both; }
+.net-fig.sk-doodle text.on-c { animation: sk-letter .45s steps(8, end) 2s both; }
+@keyframes sk-fade { from { opacity: 0; } }
+@keyframes sk-letter { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+
+/* rub out with the eraser */
+.sk-eraser { opacity: 0; pointer-events: none; }
+.sk-eraser-in { transform: rotate(-14deg); }
+.net-fig.sk-rub .sk-eraser { animation: sk-scrub .8s ease-in-out both; }
+.net-fig.sk-rub .online-only { animation: sk-rubout .8s ease-in both; }
+@keyframes sk-scrub {
+    0% { opacity: 0; transform: translate(760px, 40px); }
+    8% { opacity: 1; }
+    22% { transform: translate(600px, 90px); } 36% { transform: translate(690px, 70px); }
+    50% { transform: translate(520px, 150px); } 64% { transform: translate(700px, 240px); }
+    80% { transform: translate(650px, 350px); opacity: 1; } 100% { opacity: 0; transform: translate(780px, 380px); } }
+@keyframes sk-rubout { 0%, 20% { opacity: 1; filter: none; } 70% { opacity: .25; filter: blur(1.2px); } 100% { opacity: 0; filter: blur(2px); } }
+
+@media (max-width: 520px) { .net-fig .lbl { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) {
+    .net-fig *, .net-fig.in .node.dev { animation: none !important; }
+    .net-fig .sk-eraser { display: none; }
+}
 
 /* ---------------- INSTALL polish ---------------- */
 .steps-panel { position: relative; }

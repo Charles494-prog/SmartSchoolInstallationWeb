@@ -205,26 +205,32 @@
                 <svg viewBox="0 0 800 400" role="img" aria-labelledby="net-desc">
                     <desc id="net-desc" data-i18n="story.net_alt"></desc>
                     <defs>
-                        <mask id="m-lines"><g class="draw" stroke="#fff" stroke-width="6" fill="none">
+                        <filter id="sk-wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+                        <pattern id="sk-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 3.5h7" stroke="#2b2118" stroke-width="1.1" opacity=".38"/></pattern>
+                        <pattern id="sk-hatch-x" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 4h8M4 0v8" stroke="#2b2118" stroke-width="1" opacity=".3"/></pattern>
+                        <mask id="m-lines"><g class="draw" stroke="#fff" stroke-width="8" fill="none">
                             <path pathLength="1" d="M330 200 L160 90"/><path pathLength="1" d="M330 200 L130 300"/><path pathLength="1" d="M330 200 L330 350"/><path pathLength="1" d="M330 200 L470 330"/></g></mask>
-                        <mask id="m-online"><g class="draw" stroke="#fff" stroke-width="6" fill="none"><path pathLength="1" d="M330 200 C420 120 520 90 600 90"/><path pathLength="1" d="M640 110 L690 290"/></g></mask>
+                        <mask id="m-online"><g class="draw" stroke="#fff" stroke-width="8" fill="none"><path pathLength="1" d="M372 186 C440 120 520 96 590 96"/><path pathLength="1" d="M650 122 C668 180 676 240 688 292"/></g></mask>
                     </defs>
-                    <g class="rings"><circle cx="330" cy="200" r="60"/><circle cx="330" cy="200" r="60"/><circle cx="330" cy="200" r="60"/></g>
-                    <g class="links" mask="url(#m-lines)"><path d="M330 200 L160 90"/><path d="M330 200 L130 300"/><path d="M330 200 L330 350"/><path d="M330 200 L470 330"/></g>
-                    <g class="links online-only" mask="url(#m-online)"><path d="M330 200 C420 120 520 90 600 90"/><path d="M640 110 L690 290"/></g>
-                    <!-- server PC -->
-                    <g class="node pc"><rect x="290" y="165" width="80" height="56" rx="6"/><rect x="298" y="173" width="64" height="38" rx="3" class="scr"/><path d="M318 221h24v10h-24zM306 233h48"/></g>
-                    <!-- devices -->
-                    <g class="node dev" style="--d:.2s"><rect x="128" y="70" width="64" height="40" rx="4"/><path d="M118 112h84"/></g>
-                    <g class="node dev" style="--d:.4s"><rect x="98" y="282" width="64" height="40" rx="4"/><path d="M88 324h84"/></g>
-                    <g class="node dev" style="--d:.6s"><rect x="314" y="332" width="32" height="54" rx="6"/></g>
-                    <g class="node dev" style="--d:.8s"><rect x="454" y="310" width="32" height="54" rx="6"/></g>
-                    <!-- cloud + home -->
-                    <g class="node online-only cloud"><path d="M590 115h90a28 28 0 0 0-6-55 40 40 0 0 0-76 8 24 24 0 0 0-8 47z"/></g>
-                    <g class="node online-only home"><path d="M650 330l40-34 40 34v46h-80z"/><rect x="680" y="346" width="20" height="30"/></g>
+                    <g class="sketch" filter="url(#sk-wobble)">
+                        <g class="links" mask="url(#m-lines)"><path d="M330 200 Q250 140 160 92"/><path d="M330 200 Q230 262 132 298"/><path d="M330 200 Q336 280 330 348"/><path d="M330 200 Q404 262 470 328"/></g>
+                        <g class="links online-only on-a" mask="url(#m-online)"><path d="M372 186 C440 120 520 96 590 96"/><path d="M650 122 C668 180 676 240 688 292"/></g>
+                        <!-- server PC (drawn twice for a pen-sketch double line) -->
+                        <g class="node pc"><rect x="290" y="165" width="80" height="56" rx="4" class="hatch"/><path d="M292 163 L371 166 L369 222 L289 220 Z"/><rect x="299" y="173" width="62" height="38" rx="2" class="scr"/><path d="M318 222 l2 10 h20 l2 -10 M304 234 Q330 231 356 235"/></g>
+                        <!-- devices -->
+                        <g class="node dev" style="--d:.2s"><rect x="128" y="70" width="64" height="40" rx="3"/><path d="M134 76h52v28h-52z" class="scr-line"/><path d="M116 113 Q160 109 204 113 l-6 5 h-72 z"/></g>
+                        <g class="node dev" style="--d:.4s"><rect x="98" y="282" width="64" height="40" rx="3"/><path d="M104 288h52v28h-52z" class="scr-line"/><path d="M86 325 Q130 321 174 325 l-6 5 h-72 z"/></g>
+                        <g class="node dev" style="--d:.6s"><rect x="314" y="332" width="32" height="54" rx="6"/><path d="M325 378h10"/></g>
+                        <g class="node dev" style="--d:.8s"><rect x="454" y="310" width="32" height="54" rx="6"/><path d="M465 356h10"/></g>
+                        <!-- cloud + home: doodled in when Online is chosen -->
+                        <g class="node online-only cloud on-b"><path class="fill" d="M590 115h90a28 28 0 0 0-6-55 40 40 0 0 0-76 8 24 24 0 0 0-8 47z"/><path class="ink" pathLength="1" d="M590 115h90a28 28 0 0 0-6-55 40 40 0 0 0-76 8 24 24 0 0 0-8 47z"/><path class="ink ink2" pathLength="1" d="M596 112 C580 100 590 82 602 86 C604 60 650 52 664 70 C690 62 702 100 676 113 Z"/></g>
+                        <g class="node online-only home on-c"><path class="fill" d="M650 330l40-34 40 34v46h-80z"/><path class="ink" pathLength="1" d="M640 336 L690 292 L742 338 M652 326 L652 376 L728 377 L728 326"/><path class="ink" pathLength="1" d="M680 377 L680 347 L700 347 L700 377"/><path class="ink ink2" pathLength="1" d="M712 312 L712 296 L722 296 L722 320"/></g>
+                    </g>
                     <text x="330" y="150" class="lbl lan-only" text-anchor="middle" data-i18n="story.net_label_lan"></text>
-                    <text x="635" y="40" class="lbl online-only" text-anchor="middle" data-i18n="story.net_label_cloud"></text>
-                    <text x="690" y="395" class="lbl online-only" text-anchor="middle" data-i18n="story.net_label_home"></text>
+                    <text x="635" y="40" class="lbl online-only on-b" text-anchor="middle" data-i18n="story.net_label_cloud"></text>
+                    <text x="690" y="395" class="lbl online-only on-c" text-anchor="middle" data-i18n="story.net_label_home"></text>
+                    <!-- eraser (rubs the Online doodles out when going back to LAN) -->
+                    <g class="sk-eraser" aria-hidden="true"><g class="sk-eraser-in"><rect x="-34" y="-16" width="68" height="32" rx="5" fill="#e8a0a0" stroke="#2b2118" stroke-width="2.5"/><rect x="-34" y="-16" width="26" height="32" rx="5" fill="#5b7fa8" stroke="#2b2118" stroke-width="2.5"/></g></g>
                 </svg>
                 <figcaption><span class="lan-only" data-i18n="req.diff_lan"></span><span class="online-only" data-i18n="req.diff_online"></span></figcaption>
             </figure>

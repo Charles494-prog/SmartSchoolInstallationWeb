@@ -26,8 +26,8 @@
         }
     }
 
-    function write(animate) {
-        const items = [...list.children].filter((li) => !li.hidden);
+    function write(animate, only) {
+        const items = only || [...list.children].filter((li) => !li.hidden);
         items.forEach((li) => li.classList.remove('cb-write'));
         list.classList.remove('cb-wiped');
         if (!animate) return;
@@ -49,21 +49,32 @@
         clear();
         root.dataset.mode = mode;
         tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.cbMode === mode)));
-        const apply = () => list.querySelectorAll('.cb-online').forEach((li) => { li.hidden = mode !== 'online'; });
-        if (!animate || reduce.matches) { root.classList.remove('is-erasing'); apply(); write(false); return; }
-        root.querySelector('.cb-eraser-fly').style.setProperty('--cb-w', board.clientWidth + 'px');
+        const online = [...list.querySelectorAll('.cb-online')];
+        const apply = () => online.forEach((li) => { li.hidden = mode !== 'online'; li.classList.remove('cb-rub'); });
         root.classList.remove('is-erasing');
+        if (!animate || reduce.matches) {
+            apply(); online.forEach((li) => li.classList.remove('cb-write')); list.classList.remove('cb-wiped'); return;
+        }
+        if (mode === 'online') {
+            // Keep the LAN lines; just chalk the Online-only lines in after them.
+            apply();
+            write(true, online);
+            return;
+        }
+        // Back to LAN: the eraser wipes only the Online-only lines; LAN lines stay.
+        const eraser = root.querySelector('.cb-eraser-fly');
+        eraser.style.setProperty('--cb-w', board.clientWidth + 'px');
+        eraser.style.setProperty('--cb-top', (online[0].offsetTop - 10) + 'px');
         void root.offsetWidth;
         root.classList.add('is-erasing');
-        [120, 260, 420, 560].forEach((ms) => later(() => [...list.children].filter((li) => !li.hidden)
-            .slice(0, 3).forEach((li) => puff(li)), ms));
-        later(() => list.classList.add('cb-wiped'), 350);
-        later(() => { root.classList.remove('is-erasing'); apply(); write(true); }, 720);
+        [100, 240, 380, 520].forEach((ms) => later(() => online.forEach((li) => puff(li)), ms));
+        later(() => online.forEach((li) => li.classList.add('cb-rub')), 150);
+        later(() => { root.classList.remove('is-erasing'); apply(); }, 720);
     }
 
     tabs.forEach((t) => t.addEventListener('click', () => {
         seen = true;
-        if (t.getAttribute('aria-pressed') === 'true' && t.dataset.cbMode === 'lan') { clear(); write(!reduce.matches); return; }
+        if (t.getAttribute('aria-pressed') === 'true') return;
         setMode(t.dataset.cbMode, true);
     }));
 
