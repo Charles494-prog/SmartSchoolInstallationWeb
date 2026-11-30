@@ -1,0 +1,91 @@
+/* Install step 3: Windows 11 "set Wi-Fi to Private" walkthrough drawn in HTML/CSS (no logos, no screenshots) */
+.wm { margin-top: 16px; min-width: 0; }
+.wm-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); }
+.wm-intro { margin: 4px 0 10px; }
+.wm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.wm-tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 2px solid var(--line); border-radius: 4px;
+    background: var(--sheet); color: var(--ink-soft); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.wm-tabs button b { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid currentColor; font-family: var(--hand); font-size: 15px; }
+.wm-tabs button:hover { border-color: var(--ink); }
+.wm-tabs button[aria-current] { background: var(--chalk-yellow); border-color: var(--ink); color: var(--ink); }
+.wm-pane { margin: 0; }
+.wm-pane figcaption { margin-top: 10px; color: var(--ink); line-height: 1.6; }
+.wm-pane figcaption b { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 4px; border-radius: 50%; background: var(--chalk-yellow); border: 1.5px solid var(--ink); font-family: var(--hand); }
+
+/* the "screen" — Windows 11 look: Segoe UI, light grey, rounded corners */
+.wm-pic { --w-bg: #f3f3f3; --w-card: #fbfbfb; --w-line: #e5e5e5; --w-ink: #1b1b1b; --w-soft: #5f5f5f; --w-accent: #005fb8;
+    font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; color: var(--w-ink); font-size: 13px; line-height: 1.35;
+    border-radius: 8px; overflow: hidden; border: 1px solid #cfcfcf; box-shadow: 0 8px 24px -12px rgb(0 0 0 / .35); }
+.wm-pic p { margin: 0; color: inherit; line-height: inherit; }
+.wm-pic svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wm-desk { position: relative; min-height: 230px; padding: 16px 12px 52px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #b8cfe6, #dfe9f3 55%, #c9d9ea); }
+.wm-dialog, .wm-start { box-sizing: border-box; min-width: 0; width: min(100%, 340px); background: var(--w-card); border: 1px solid var(--w-line); border-radius: 8px; padding: 16px; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .4); }
+.wm-dtitle { font-size: 16px; font-weight: 600; margin-bottom: 6px !important; }
+.wm-btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.wm-btn { position: relative; padding: 6px 18px; border: 1px solid var(--w-line); border-radius: 4px; background: #fff; }
+.wm-pri { background: var(--w-accent); border-color: var(--w-accent); color: #fff; }
+.wm-search { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 16px; background: #fff; border: 1px solid var(--w-line); border-bottom: 2px solid var(--w-accent); color: var(--w-soft); }
+.wm-pin { margin: 12px 0 6px !important; font-weight: 600; }
+.wm-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.wm-apps > span { position: relative; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border-radius: 4px; font-size: 11px; }
+.wm-apps i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; background: #e8eef5; color: var(--w-accent); }
+.wm-apps svg { width: 20px; height: 20px; }
+.wm-task { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; display: grid; place-items: center; background: rgb(243 243 243 / .9); border-top: 1px solid var(--w-line); }
+.wm-task span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 4px; background: #fff; color: var(--w-accent); }
+
+.wm-win { background: var(--w-bg); }
+.wm-bar { display: flex; align-items: center; gap: 14px; padding: 8px 12px; font-size: 12px; }
+.wm-bar span { flex: 1; display: flex; align-items: center; gap: 6px; }
+.wm-bar i { width: 10px; height: 1.5px; background: var(--w-soft); }
+.wm-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px; padding: 4px 12px 14px; min-height: 210px; }
+.wm-nav { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 2px; }
+.wm-nav li { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wm-nav li.on { background: #e9e9e9; font-weight: 600; }
+.wm-nav li.on::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--w-accent); }
+.wm-main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; }
+.wm-h { font-size: 20px; font-weight: 600; margin-bottom: 6px !important; }
+.wm-crumb { color: var(--w-soft); font-weight: 400; }
+.wm-row, .wm-card { position: relative; background: var(--w-card); border: 1px solid var(--w-line); border-radius: 4px; }
+.wm-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.wm-row > span { flex: 1; min-width: 0; display: grid; }
+.wm-row small, .wm-radio small { color: var(--w-soft); font-size: 12px; }
+.wm-row em { font-style: normal; color: var(--w-soft); font-size: 12px; }
+.wm-card { padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.wm-sub { font-weight: 600; }
+.wm-radio { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 4px; border-radius: 4px; }
+.wm-radio > span { display: grid; min-width: 0; }
+.wm-radio i { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--w-soft); background: #fff; }
+.wm-radio.on i { border: 5px solid var(--w-accent); }
+
+/* highlight ring + numbered "Click here" callout */
+.wm-hl { outline: 3px solid var(--red-pen); outline-offset: 2px; }
+.wm-call { position: absolute; right: -4px; top: -14px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 3px; border-radius: 14px;
+    background: var(--red-pen); color: #fff; font-family: var(--hand); font-weight: 700; font-size: 13px; line-height: 1.3; white-space: nowrap; box-shadow: 0 2px 6px rgb(0 0 0 / .25); }
+.wm-call b { flex: none; margin: 0; line-height: 1; align-self: center; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--chalk-yellow); color: var(--ink); font-size: 12px; }
+.wm-apps .wm-call { right: auto; left: 50%; top: -16px; translate: -50% 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .wm-hl { animation: wmPulse 1.8s ease-in-out infinite; }
+    .wm-pane:not([hidden]) .wm-pic { animation: wmIn .25s ease-out both; }
+}
+@keyframes wmPulse { 50% { outline-offset: 5px; } }
+@keyframes wmIn { from { opacity: 0; } }
+
+/* phones: drop the left nav labels to icons */
+@media (max-width: 520px) {
+    .wm-body { grid-template-columns: 34px minmax(0, 1fr); padding-left: 6px; padding-right: 8px; }
+    .wm-nav li span { display: none; }
+    .wm-nav li { padding: 6px; justify-content: center; }
+    .wm-h { font-size: 16px; }
+    .wm-tabs button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .wm-row em { display: none; }
+    .wm-dialog, .wm-start { padding: 10px; }
+    .wm-desk { padding-left: 6px; padding-right: 6px; }
+    .wm-apps > span { font-size: 10px; }
+}
+
+/* keep the notebook's ruled line-height out of the mock; never let long words push the window wider */
+.nb-on .steps .wm-pic p { line-height: 1.35; }
+.nb-on .steps .wm-intro, .nb-on .steps .wm-pane figcaption { line-height: 1.6; }
+.wm-pic { overflow-wrap: anywhere; }
+@media (max-width: 520px) { .wm-call { top: -22px; right: 2px; } .wm-hl { margin-top: 12px; } .wm-apps .wm-hl, .wm-btns .wm-hl { margin-top: 0; } }

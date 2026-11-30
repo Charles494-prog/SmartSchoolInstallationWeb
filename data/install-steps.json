@@ -61,7 +61,7 @@
         "en": "The installer does the rest: it checks the computer, prepares the database and starts E-Skwela. If it says the network is Public, click “Yes” to make it Private – other devices can't connect on a Public network.",
         "tl": "Ang installer na ang bahala sa iba: tinitingnan nito ang computer, inihahanda ang database at sinisimulan ang E-Skwela. Kapag sinabi nitong Public ang network, i-click ang “Yes” para gawing Private – hindi makakakonekta ang ibang device sa Public na network."
       },
-      "screenshot": ""
+      "mock": "win-private"
     },
     {
       "title": {

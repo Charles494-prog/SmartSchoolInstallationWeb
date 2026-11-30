@@ -162,6 +162,54 @@
         }
     }
 
+    // Windows 11 "set Wi-Fi to Private" walkthrough, drawn in HTML/CSS (no screenshots, no logos).
+    // The pictures are aria-hidden; each pane's caption is the real, readable instruction.
+    function winMock() {
+        const esc = (k) => t(k).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const I = {
+            gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+            wifi: '<path d="M5 12.5a10 10 0 0 1 14 0M2 9a15 15 0 0 1 20 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+            home: '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>', sys: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/>',
+            bt: '<path d="M7 7l10 10-5 4V3l5 4L7 17"/>', apps: '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+            user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+            eth: '<rect x="5" y="6" width="14" height="10" rx="1"/><path d="M9 16v3h6v-3M9 10v2M12 10v2M15 10v2"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+            chev: '<path d="M9 6l6 6-6 6"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>', start: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/>',
+        };
+        const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+        const call = `<span class="wm-call"><b>1</b>${esc('win.click')}</span>`;
+        const nav = () => `<ul class="wm-nav">${[['home', 'nav_home'], ['sys', 'nav_system'], ['bt', 'nav_bt'], ['wifi', 'nav_net'], ['apps', 'nav_apps'], ['user', 'nav_acc']]
+            .map(([i, k]) => `<li class="${k === 'nav_net' ? 'on' : ''}">${ic(i)}<span>${esc('win.' + k)}</span></li>`).join('')}</ul>`;
+        const win = (main) => `<div class="wm-win"><div class="wm-bar"><span>${ic('gear')}${esc('win.settings')}</span><i></i><i></i><i></i></div><div class="wm-body">${nav()}<div class="wm-main">${main}</div></div></div>`;
+        const panes = [
+            `<div class="wm-desk"><div class="wm-dialog"><p class="wm-dtitle">${esc('win.ask_title')}</p><p>${esc('win.ask_text')}</p>
+                <div class="wm-btns"><span class="wm-btn wm-pri wm-hl">${esc('win.yes')}${call}</span><span class="wm-btn">${esc('win.no')}</span></div></div></div>`,
+            `<div class="wm-desk"><div class="wm-start"><div class="wm-search">${ic('search')}${esc('win.search')}</div><p class="wm-pin">${esc('win.pinned')}</p>
+                <div class="wm-apps"><span><i>${ic('globe')}</i></span><span><i>${ic('apps')}</i></span><span class="wm-hl"><i>${ic('gear')}</i>${esc('win.settings')}${call}</span><span><i>${ic('user')}</i></span></div></div>
+                <div class="wm-task"><span>${ic('start')}</span></div></div>`,
+            win(`<p class="wm-h">${esc('win.nav_net')}</p>
+                <div class="wm-row wm-hl">${ic('wifi')}<span>${esc('win.wifi')}</span>${ic('chev')}${call}</div>
+                <div class="wm-row">${ic('eth')}<span>${esc('win.ethernet')}</span>${ic('chev')}</div><div class="wm-row">${ic('shield')}<span>${esc('win.vpn')}</span>${ic('chev')}</div>`),
+            win(`<p class="wm-h"><span class="wm-crumb">${esc('win.nav_net')} ›</span> ${esc('win.wifi')}</p>
+                <div class="wm-row wm-hl">${ic('wifi')}<span><b>School-WiFi</b><small>${esc('win.connected')}</small></span><em>${esc('win.props')}</em>${ic('chev')}${call}</div>`),
+            win(`<p class="wm-h"><span class="wm-crumb">${esc('win.wifi')} ›</span> School-WiFi</p>
+                <div class="wm-card"><p class="wm-sub">${esc('win.profile')}</p>
+                <div class="wm-radio"><i></i><span><b>${esc('win.public')}</b><small>${esc('win.public_x')}</small></span></div>
+                <div class="wm-radio on wm-hl"><i></i><span><b>${esc('win.private')}</b><small>${esc('win.private_x')}</small></span>${call}</div></div>`),
+        ];
+        const letter = (i) => (i ? String.fromCharCode(96 + i) : '!');
+        const root = el('div', { class: 'wm', role: 'group', 'aria-label': t('win.title') });
+        root.innerHTML = `<p class="wm-title">${esc('win.title')}</p><p class="wm-intro">${esc('win.intro')}</p>
+            <div class="wm-tabs" role="group" aria-label="${esc('win.tabs')}">${panes.map((_, i) => `<button type="button" data-wm="${i}"${i ? '' : ' aria-current="step"'}><b>${letter(i)}</b><span>${esc('win.s' + i)}</span></button>`).join('')}</div>
+            <div class="wm-panes" aria-live="polite">${panes.map((p, i) => `<figure class="wm-pane"${i ? ' hidden' : ''}><div class="wm-pic" aria-hidden="true">${p}</div><figcaption><b>${letter(i)}</b> ${esc('win.c' + i)}</figcaption></figure>`).join('')}</div>`;
+        root.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-wm]'); if (!b) return;
+            const k = +b.dataset.wm;
+            $$('[data-wm]', root).forEach((x, i) => (i === k ? x.setAttribute('aria-current', 'step') : x.removeAttribute('aria-current')));
+            $$('.wm-pane', root).forEach((p, i) => { p.hidden = i !== k; });
+        });
+        return root;
+    }
+
     function renderInstall() {
         const d = state.data.install; if (!d) return;
         $('#before-list').replaceChildren(...d.before.items.map((i) => el('li', { text: pick(i) })));
@@ -178,6 +226,7 @@
                 s.choose_help ? el('details', { class: 'not-sure' }, el('summary', { text: t('install.not_sure') }),
                     el('div', { class: 'mode-help-grid' }, help(d.choose_help.lan), help(d.choose_help.online))) : null,
                 s.command ? codeBlock(s.command) : null,
+                s.mock === 'win-private' ? winMock() : null,
                 s.screenshot === undefined ? null : (s.screenshot
                     ? el('div', { class: 'shot' }, el('img', { src: s.screenshot, alt: pick(s.title), loading: 'lazy', width: 1200, height: 750 }))
                     : el('div', { class: 'shot', text: t('install.screenshot') }))));
