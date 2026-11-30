@@ -174,6 +174,7 @@
             el('div', {},
                 el('h4', { text: pick(s.title) }),
                 el('p', { text: pick(s.text) }),
+                s.choose_help ? el('p', { class: 'see-compare' }, el('a', { href: '#compare', text: t('install.see_compare') })) : null,
                 s.choose_help ? el('details', { class: 'not-sure' }, el('summary', { text: t('install.not_sure') }),
                     el('div', { class: 'mode-help-grid' }, help(d.choose_help.lan), help(d.choose_help.online))) : null,
                 s.command ? codeBlock(s.command) : null,

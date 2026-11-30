@@ -1,0 +1,14 @@
+/* Offline vs Online comparison + feature tags */
+.cmp-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
+@media (min-width: 760px) { .cmp-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.cmp-card { min-width: 0; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); padding: clamp(18px, 4vw, 28px); }
+.cmp-card h3 { font-family: var(--display); margin: 0 0 4px; font-size: 22px; }
+.cmp-sub { color: var(--ink-soft); margin: 0 0 12px; }
+.cmp-online { border-top: 4px solid var(--red-pen); }
+.cmp-plus { margin: 0 0 8px; font-family: var(--hand); font-weight: 700; font-size: 19px; color: var(--red-pen); }
+.cmp-card .ticks { font-size: 17px; gap: 8px; }
+.feat-tag { display: inline-block; margin-left: 8px; padding: 0 6px; vertical-align: 2px; font-family: var(--hand); font-weight: 700; font-size: 14px; line-height: 1.5;
+    color: var(--red-pen); border: 1.5px solid currentColor; border-radius: 2px; }
+.see-compare { margin: 8px 0 0; }
+.see-compare a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--red-pen); }
+@media (max-width: 360px) { .feature-grid { grid-template-columns: 1fr; } }

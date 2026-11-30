@@ -1,0 +1,74 @@
+/* Install guide as a spiral notebook (js/notebook.js adds .nb-on; without it the steps stay a stacked list) */
+.nb-on.steps-panel {
+    --nb-bind: 30px;                 /* spiral binding strip */
+    --nb-margin: calc(var(--nb-bind) + 46px);
+    --nb-rule: 34px;
+    position: relative;
+    padding: 18px clamp(14px, 4vw, 32px) 20px calc(var(--nb-bind) + clamp(12px, 3vw, 24px));
+    background-color: var(--sheet);
+    background-image:
+        linear-gradient(90deg, transparent 0 var(--nb-margin), var(--pad-margin) var(--nb-margin) calc(var(--nb-margin) + 2px), transparent 0),
+        repeating-linear-gradient(180deg, transparent 0 calc(var(--nb-rule) - 1px), var(--pad-rule) calc(var(--nb-rule) - 1px) var(--nb-rule));
+    background-position: 0 0, 0 10px;
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: var(--shadow), 6px 6px 0 -2px var(--sheet), 6px 6px 0 -1px var(--line), 11px 11px 0 -4px var(--sheet), 11px 11px 0 -3px var(--line);
+}
+/* spiral: punched holes + wire loops down the left edge */
+.nb-on.steps-panel::before {
+    content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: var(--nb-bind); pointer-events: none;
+    background:
+        radial-gradient(circle at 20px 50%, var(--kraft-deep, #e3d5bb) 0 4px, rgb(0 0 0 / .25) 4px 5px, transparent 5.5px) 0 0 / 100% 26px,
+        linear-gradient(180deg, transparent 0 9px, #6f6a63 9px 12px, transparent 12px) -8px 0 / 28px 26px repeat-y;
+    border-right: 1px dashed var(--line);
+}
+/* the scroll-drawn path/timeline belong to the stacked list only */
+.nb-on .cl-path, .nb-on .tl { display: none !important; }
+
+.nb-on .steps { display: block; position: relative; z-index: 1; perspective: 1400px; }
+.nb-on .steps > li { min-height: 260px; transform-origin: left center; }
+.nb-on .steps > li[hidden] { display: none; }
+.nb-on .steps > li > div { opacity: 1 !important; translate: none !important; min-width: 0; }
+.nb-on .steps h4 { margin-top: 4px; line-height: 1.3; }
+.nb-on .steps p { line-height: var(--nb-rule); }
+
+/* screenshot taped into the page, click to zoom */
+.nb-zoom { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; min-height: 44px; border-radius: 3px; }
+.nb-zoom img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.nb-zoom-ico { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow); }
+.nb-zoom:hover .nb-zoom-ico, .nb-zoom:focus-visible .nb-zoom-ico { background: var(--chalk-yellow); }
+
+/* pager controls */
+.nb-bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; }
+.nb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px;
+    border: 2px solid var(--ink); border-radius: 4px; background: var(--sheet); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.nb-btn:hover:not(:disabled) { background: var(--chalk-yellow); }
+.nb-btn:disabled { opacity: .4; cursor: not-allowed; }
+.nb-count { margin: 0; font-family: var(--hand); font-weight: 700; font-size: 20px; color: var(--red-pen); text-align: center; }
+.nb-dots { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.nb-dots button { width: 44px; height: 44px; border-radius: 50% 46% 52% 48%; border: 2px solid var(--line); background: var(--sheet); color: var(--ink-soft);
+    font-family: var(--hand); font-weight: 700; font-size: 18px; cursor: pointer; }
+.nb-dots button:hover { border-color: var(--ink); }
+.nb-dots button[aria-current] { background: var(--chalk-yellow); border-color: var(--ink); color: var(--ink); }
+.nb-hint { position: relative; z-index: 1; margin: 8px 0 0; text-align: center; font-size: 15px; color: var(--ink-soft); }
+.nb-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 420px) {
+    .nb-on.steps-panel { --nb-bind: 22px; padding-right: 12px; }
+    .nb-on .steps > li { grid-template-columns: 44px 1fr; gap: 10px; }
+    .nb-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .nb-btn { padding: 0; width: 48px; }
+}
+
+/* zoom dialog */
+.nb-dialog { padding: 0; border: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; overflow: visible; }
+.nb-dialog::backdrop { background: rgb(27 44 36 / .82); }
+.nb-dialog img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 3px; background: var(--sheet); cursor: zoom-out; }
+.nb-close { position: absolute; top: -54px; right: 0; }
+
+/* page turn: the new page swings in from the binding (only when motion is OK) */
+@media (prefers-reduced-motion: no-preference) {
+    .nb-turn-fwd { animation: nbFwd .42s cubic-bezier(.2, .7, .2, 1) both; }
+    .nb-turn-back { animation: nbBack .42s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes nbFwd { from { opacity: 0; transform: rotateY(-14deg) translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes nbBack { from { opacity: 0; transform: rotateY(10deg) translateX(-28px); } to { opacity: 1; transform: none; } }
