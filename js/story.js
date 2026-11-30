@@ -1,4 +1,4 @@
-/* SmartSchool – story layer: reveals, counters, scroll-linked desk, day-in-the-life scenes, network toggle,
+/* E-School – story layer: reveals, counters, scroll-linked desk, day-in-the-life scenes, network toggle,
    install timeline, typing code blocks, celebration, nav highlight, tilt and magnetic buttons. No libraries.
    Works with app.js: re-applies itself on the 'ss:rendered' event (language change re-renders sections). */
 (() => {

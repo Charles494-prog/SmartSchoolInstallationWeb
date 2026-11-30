@@ -1,0 +1,75 @@
+You are working on this school management web app (Django, runs at 127.0.0.1:8000). It has two modes: LAN (offline, school network) and online. Roles include superadmin, admin, registrar, cashier/finance, teacher, student, and bookstore staff.
+
+GLOBAL RULES
+- Work in the phases below, ONE AT A TIME. After each phase, stop, summarize what changed, tell me how to preview it, and wait for me to say "continue".
+- Before building any UI in a phase, write a short UI plan and show it to me: layout sketch (ASCII is fine), key states (empty, loading, error, very long names, many items), which roles see it, and what differs between LAN and online mode. Only build after the plan is sound.
+- Keep the existing design language (fonts, colors, components). Use inline SVG icons only, no emoji. Keep it accessible (keyboard, focus states, contrast) and responsive at 1280px and tablet width.
+- Never delete or overwrite real data. Demo/seed data changes go through a management command with a confirmation prompt. Tell me about any migration before running it.
+- Don't change business logic (payments, grades, receipts) unless a phase says so. Add tests for new logic. Features that need internet (e.g. students picking their own section, online ordering) only appear in online mode.
+- If one of my assumptions looks wrong, ask me instead of guessing.
+
+PHASE 1: Dev Mode bug (quick, do first)
+Dev Mode is only visible when logged in as superadmin. But after I switch to another role (e.g. teacher) through Dev Mode, it disappears and I can't get back. Cause is likely that visibility is checked against the currently impersonated user.
+- Store the REAL authenticated user in the session separately from the impersonated role, and base Dev Mode visibility and authorization on the real user only.
+- While impersonating, show a persistent, unmissable bar ("Viewing as Teacher - Return to Superadmin") on every page, plus keep the Dev Mode switcher available.
+- Make sure impersonation can never be started by a non-superadmin, works across page reloads and logout/login, and is logged in the audit log. Add tests.
+
+PHASE 2: Rooms and timetable DATA (this is a bug, not just cramped UI)
+The sample data has ~30 sections sharing 7 rooms on the same schedule. The UI claims "Rooms, teachers and sections can never be double-booked", but the data shows double-booked rooms and teachers (e.g. Math 9:45 Monday: Grade 7 Bonifacio and Grade 1 Sampaguita both in Room 102; Room 103 and 104 hold 3 sections at once; the weekly Room 101 print view stacks 5 sections in one cell).
+1. Investigate and report: is the double-booking in the data, in the views, or both? Is the weekly print view grouping wrongly? Show me evidence before fixing.
+2. Give each grade level its own block of rooms: Grade N gets rooms N01 to N10 (Grade 1 = 101-110, Grade 2 = 201-210, ... Grade 10 = 1001-1010, Grade 11 = 1101-1110, Grade 12 = 1201-1210). Create only as many rooms per grade as there are sections (plus I can add spare ones later). Each section gets its own home room in its grade's block. Add a "Generate rooms for a grade level" action on the Rooms page.
+3. Enforce no-conflicts at the database/validation level for room, teacher, and section, so conflicts can never be saved. Add a `check_timetable` management command that lists any conflicts.
+4. Regenerate the DEMO timetable data with a proper scheduler (no conflicts, teachers not in two places at once, staggered periods so one teacher isn't needed by every section at the same time). Do it via a command with --reset-demo and ask for confirmation first. Warn me if real data exists.
+
+PHASE 3: Timetable UI
+Current problems: cards cramped with no spacing, names truncated, lunch gap empty, the All rooms view scrolls sideways past Room 107, the By subject view repeats identical cards Mon-Fri, and the weekly print view is a wall of stacked text.
+- All rooms: filter by grade level first (default to one grade's room block); sticky time column and room header; proportional time axis with 30-minute grid lines; a "Lunch break" band; a red current-time line on today; cards color-coded by subject with spacing; full details (teacher, section, room, time) in a popover on click/hover instead of truncated text; a visible "Conflicts: 0" badge.
+- By section / By teacher / By room: a clean week grid (days as columns). Default view per role: student sees their own section, teacher sees their own schedule.
+- By subject: group by grade level; since schedules repeat, show "Mon-Fri" once instead of five copies; a compact table (Section | Time | Days | Teacher | Room).
+- Print: one room or section per page, landscape, no sidebar/header, school name + school year header, real bordered grid, page breaks between rooms.
+
+PHASE 4: Notifications
+Currently: all rows look unread, no "mark all as seen", no delete, and repeated items (Ana B. Mendoza's 4 document requests produce 8 near-identical rows).
+- "Mark all as seen" button, per-item mark read/unread, per-item delete (X icon) with an Undo toast, select-multiple with bulk delete, and "Clear read". Delete must be per-user (deleting my notification doesn't delete it for others). Students can delete their own. Bell badge updates immediately.
+- Unread = small dot + bold title, not a tinted row. Group by Today / Yesterday / Earlier. Collapse similar items per person ("Mendoza, Ana B. requested 4 documents", expandable). Type icons (request, payment, grade, announcement). Click goes to the related page and marks it read. Filters: All / Unread / Requests / Payments. Empty state. Pagination or infinite scroll.
+- Class Cards (Google Classroom-style): keep them in online mode. In LAN mode they are mostly useless, so hide them or reduce to a simple per-section view. Check how modes work first and tell me what you plan.
+
+PHASE 5: Grade approvals UI
+Purpose stays: teachers submit grades, admin/registrar approves each grading period. Currently it is 12+ identical tables.
+- Make it an approval queue: default tab "Needs approval" (Submitted), plus All / Returned. Summary cards (Awaiting approval, Returned, In progress, Approved). Quarter selector defaulting to the current quarter. Sections collapsed with a progress meter ("6/8 subjects approved"). A primary "Review" button on Submitted rows only. Bulk "Approve selected".
+- Review screen: class stats (average, highest/lowest, missing scores), Approve, or Return with a required comment. Keep the existing approval logic.
+
+PHASE 6: Promotion and section allocation (new feature)
+At promotion time (Grade 1 becomes Grade 2, etc.), the school sets up sections, then students get assigned in one of three ways: (a) Randomize (system), (b) Student chooses (online mode only), (c) Manual by staff. Also handle newly approved applicants and transferees (e.g. APP-DEMO01, a Grade 7 transferee) and retained students.
+- Plan it as a stepper wizard: 1) pick grade + school year, 2) set up sections (names, capacity, adviser, home room from the grade's room block), 3) choose method, 4) preview and adjust, 5) confirm.
+- Randomize: balanced by capacity, optional gender balance, optional "snake draft" by general average so sections are evenly mixed, options to keep siblings together and to keep/separate named students. Seeded and reproducible, with a "Reshuffle" button.
+- Student choice (online only): an enrollment window with a deadline; students pick a section while seats remain (first come first served, live seat counts); leftover students auto-assigned at the deadline.
+- Manual: drag-and-drop board with one column per section and capacity meters (count, gender ratio, average grade), plus an "unassigned" pool.
+- Always show a preview before committing, allow locking students in place, log the action, and support undo/rollback of the last allocation. Warn when a section is over capacity.
+
+PHASE 7: Bookstore (Shopee-style)
+First study the current Bookstore pages and list the existing features and order statuses. Then redesign the UI without losing features.
+- Opening Bookstore immediately shows the item grid (no extra clicks): Shopee-style product cards with image (SVG placeholder if none), 2-line name, price in peso, stock chip ("Only 3 left", "Out of stock" disabled), category chips, search and sort. A bag icon in the header with a count badge opens a right-side bag drawer (quantity steppers, subtotal, Check out).
+- Bookstore staff account (manager mode): same grid, plus an "+ Add item" card, and pen (edit) and X (delete) SVG icons on each card. Add/edit opens a side panel (name, category, price, stock, image, active toggle). Delete asks for confirmation and archives the item if it appears in past orders.
+- An openable side panel labeled "Orders" (with a count badge) is where orders come from, tabbed by status.
+- Shopping Mode (bookstore staff only), for a student who has no phone: the staff member types the student's name and must pick an existing student record from an as-you-type dropdown (shows photo/initials, grade-section, ID; keyboard navigable; free text is rejected, validated server-side). After selecting, a banner shows "Shopping for: <name>, Grade X - Section" with Change/Exit; staff add items to the bag, then Check out.
+- Walk-in orders skip approval, "preparing", and "ready" (the student is standing there). Flow: Check out, then a pop-up "Please pay at the Finance office" (order number, total, Print slip), then status Awaiting payment, then Finance marks it Paid (new "Bookstore orders awaiting payment" list in Finance; use the existing receipt/OR flow), then bookstore staff mark Released. Staff see stock in real time: out-of-stock items can't be added, quantities are capped at stock, and stock is re-checked at checkout inside a transaction so nothing oversells. Reserve stock at checkout; release it if the order is cancelled.
+- Student online orders keep the existing flow (bookstore approval, preparing, ready), with the same card UI for the student. LAN mode: the Orders panel and the Finance list refresh by simple polling every few seconds (no external services).
+
+PHASE 8: Payroll
+I haven't described the screens, so first inspect the current Payroll pages and list what exists. Then redesign the UI only: pay-period selector; employee table (gross, deductions, net) with status chips (Draft / Approved / Paid) and a totals bar; a "Run payroll" stepper (select period, review, adjust, approve, generate payslips); a payslip side panel with deduction breakdown and PDF; filters and search. Keep all payroll calculations unchanged.
+
+At the end of every phase: run existing tests plus new ones, check empty states and long names, and list anything you'd still recommend.
+
+
+this too the admin account payment i like the student side account payment
+with addition of this ❯ in make payment the user should not be able to input a date the date they encode is the date saved as when the payment is
+when I already sent a Payment for example i Request TOR and I sent a Online Payment dont let me spam it like i set Online Payment again to TOR wait for Reject or Accept of the Finance.
+THE UI Of preparing documents is vague for example i click it being prepared not papers are ready but being prepared then i click Notify Students & Parents but instead of notifying them that Papers are Being Prepared it said Papers are Ready. I also don't like the UI of Registrar Document Request and Document & Fees: in Classes & Section it says 1 enrolled student still need a section but i want like in that error hnadling to also have like a clickable where that problem can be resolve like i can just click Set it Here! then i go and set  that
+Right now the Mock Data there are multiple Student with the Same name Multiple Teacher Same name change that:
+
+
+Pic nasa ano namin ni Johan 
+
+Wait i set my school to public so it has no fee yet in payments have tuition.
+

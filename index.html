@@ -3,13 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SmartSchool</title>
-    <meta name="description" content="SmartSchool – free, open-source school management for every Filipino school, online or offline.">
-    <meta name="theme-color" content="#4f46e5">
+    <title>E-School | E-Skwela</title>
+    <meta name="description" content="E-School – free, open-source school management for every Filipino school, online or offline.">
+    <meta name="theme-color" content="#24392f">
     <meta name="color-scheme" content="light">
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/story.css">
+    <link rel="preload" href="assets/fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/theme.css">
     <script src="js/app.js" defer></script>
     <script src="js/story.js" defer></script>
 </head>
@@ -21,7 +23,7 @@
     <div class="wrap header-inner">
         <a href="#top" class="brand">
             <img src="assets/logo.svg" alt="" width="36" height="36">
-            <span>SmartSchool</span>
+            <span class="brand-name">E-School <span class="brand-sep" aria-hidden="true">|</span> <span class="brand-fil" lang="tl">E-Skwela</span></span>
         </a>
         <nav class="main-nav" data-i18n-attr="aria-label:nav.label">
             <a href="#day" data-i18n="nav.day"></a>
@@ -43,19 +45,18 @@
 </header>
 
 <main id="main">
-    <noscript><p class="noscript">SmartSchool needs JavaScript to show this page. Please turn it on. / Kailangan ng JavaScript para makita ang page na ito.</p></noscript>
+    <noscript><p class="noscript">E-School needs JavaScript to show this page. Please turn it on. / Kailangan ng JavaScript para makita ang page na ito.</p></noscript>
 
     <!-- Hero -->
     <section class="hero" id="top">
         <div class="wrap hero-grid">
         <div class="hero-inner">
-            <p class="eyebrow" data-i18n="hero.eyebrow"></p>
             <h1 data-i18n="story.hero_title"></h1>
             <p class="hero-tagline" data-i18n="hero.title"></p>
             <p class="lead" data-i18n="hero.subtitle"></p>
             <div class="hero-cta" id="hero-download">
                 <!-- Filled by js/app.js from data/release.json and the visitor's OS:
-                     Windows → one "Download SmartSchool for Windows" button;
+                     Windows → one "Download E-School for Windows" button;
                      Linux/Mac → the one-command Linux install. -->
             </div>
             <p class="hero-how"><a href="#install" data-i18n="hero.install"></a></p>
@@ -68,7 +69,7 @@
         <!-- Animated dashboard mockup (illustration; numbers are examples) -->
         <figure class="hero-visual" role="img" data-i18n-attr="aria-label:story.hero_alt" data-anim>
             <div class="browser">
-                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>smartschool.local</span></div>
+                <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>eschool.local</span></div>
                 <div class="dash" aria-hidden="true">
                     <div class="dash-side"><b></b><b class="on"></b><b></b><b></b><b></b></div>
                     <div class="dash-main">
@@ -98,7 +99,6 @@
     <section class="desk" id="story" aria-labelledby="desk-title">
         <div class="desk-sticky">
             <div class="wrap desk-head">
-                <p class="kicker" data-i18n="story.desk_kicker"></p>
                 <h2 id="desk-title" data-i18n="story.desk_title"></h2>
                 <p class="section-lead" data-i18n="story.desk_lead"></p>
             </div>
@@ -127,7 +127,6 @@
     <!-- STORY: a day in the life -->
     <section class="day" id="day" aria-labelledby="day-title">
         <div class="wrap">
-            <p class="kicker" data-i18n="story.day_kicker"></p>
             <h2 id="day-title" data-i18n="story.day_title"></h2>
             <p class="section-lead" data-i18n="story.day_lead"></p>
             <div class="day-grid">
@@ -190,7 +189,6 @@
     <!-- STORY: offline / online -->
     <section class="section net" id="modes" aria-labelledby="net-title">
         <div class="wrap">
-            <p class="kicker" data-i18n="story.net_kicker"></p>
             <h2 id="net-title" data-i18n="story.net_title"></h2>
             <p class="section-lead" data-i18n="story.net_lead"></p>
             <div class="seg" role="group" data-i18n-attr="aria-label:story.net_toggle">
@@ -301,7 +299,6 @@
     <!-- What's new -->
     <section class="section alt whatsnew" id="new" aria-labelledby="new-title">
         <div class="wrap">
-            <p class="kicker center" data-i18n="new.kicker"></p>
             <h2 id="new-title" data-i18n="new.title"></h2>
             <p class="section-lead" data-i18n="new.lead"></p>
             <div class="nw-tabs" role="tablist" data-i18n-attr="aria-label:new.title"><button type="button" role="tab" data-filter="all" aria-selected="true"><span data-i18n="new.tab_all"></span><small>14</small></button><button type="button" role="tab" data-filter="teach" aria-selected="false"><span data-i18n="new.tab_teach"></span><small>3</small></button><button type="button" role="tab" data-filter="office" aria-selected="false"><span data-i18n="new.tab_office"></span><small>4</small></button><button type="button" role="tab" data-filter="records" aria-selected="false"><span data-i18n="new.tab_records"></span><small>4</small></button><button type="button" role="tab" data-filter="family" aria-selected="false"><span data-i18n="new.tab_family"></span><small>3</small></button></div>
@@ -462,9 +459,9 @@
                 <div>
                     <p data-i18n="download.checksum_text"></p>
                     <p><strong>Windows</strong> (PowerShell)</p>
-                    <div class="code"><pre><code>Get-FileHash .\SmartSchool-Setup.exe -Algorithm SHA256</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
+                    <div class="code"><pre><code>Get-FileHash .\E-School-Setup.exe -Algorithm SHA256</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
                     <p><strong>Mac / Linux</strong></p>
-                    <div class="code"><pre><code>shasum -a 256 SmartSchool*</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
+                    <div class="code"><pre><code>shasum -a 256 E-School*</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
                     <p data-i18n="download.checksum_match"></p>
                 </div>
             </details>
@@ -503,7 +500,7 @@
 
 <footer class="site-footer">
     <div class="wrap footer-inner">
-        <div class="footer-brand"><img src="assets/logo.svg" alt="" width="28" height="28"><span>SmartSchool</span></div>
+        <div class="footer-brand"><img src="assets/logo.svg" alt="" width="28" height="28"><span class="brand-name">E-School <span class="brand-sep" aria-hidden="true">|</span> <span class="brand-fil" lang="tl">E-Skwela</span></span></div>
         <p class="credit"><span data-i18n="footer.credit"></span> Charles Andrei Galvan · <a href="#install" data-i18n="install.help_btn"></a></p>
         <p data-i18n="footer.disclaimer"></p>
         <div class="footer-links">

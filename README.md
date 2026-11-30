@@ -1,6 +1,6 @@
-# SmartSchool – website
+# E-School – website
 
-Public landing page and installation guide for **SmartSchool**, the free, open-source school management system
+Public landing page and installation guide for **E-School**, the free, open-source school management system
 (app source: https://github.com/Charles494-prog/SmartSchoolWebsite).
 
 Plain HTML + CSS + vanilla JavaScript. No build step, no external fonts, CDNs or trackers.
@@ -83,4 +83,4 @@ Find them all with `grep -rn TODO .`
 
 ## Facts policy
 Do not add statistics, peso amounts, contract values or company names without a source link. Criticize spending patterns and unused features, not individuals.
-SmartSchool is an independent community project, not affiliated with DepEd or any government agency.
+E-School is an independent community project, not affiliated with DepEd or any government agency.

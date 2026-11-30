@@ -1,0 +1,221 @@
+/*
+ * E-School | E-Skwela: "Classroom warm" theme.
+ * A Philippine classroom: the green chalkboard with its wooden ledge, manila/kraft paper,
+ * yellow pad sheets, masking tape, and the teacher's handwriting in the margins.
+ * Loaded last; it re-points the older tokens and restyles components in place.
+ */
+@font-face { font-family: 'Bitter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/bitter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Bitter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/bitter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; font-display: swap; src: url('../assets/fonts/atkinson-hyperlegible-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 400; font-display: swap; src: url('../assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; font-display: swap; src: url('../assets/fonts/atkinson-hyperlegible-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-weight: 700; font-display: swap; src: url('../assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Kalam'; font-weight: 400; font-display: swap; src: url('../assets/fonts/kalam-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Kalam'; font-weight: 700; font-display: swap; src: url('../assets/fonts/kalam-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+    /* paper */
+    --kraft: #f3e9d6;          /* manila / kraft ground */
+    --kraft-deep: #e7d8bb;
+    --pad: #fbf4cf;            /* yellow pad */
+    --pad-rule: rgb(80 120 170 / .16);
+    --pad-margin: rgb(196 72 62 / .35);
+    --sheet: #fffdf6;          /* bond paper for cards */
+    /* board */
+    --board: #24392f;
+    --board-deep: #1b2c24;
+    --chalk: #f3efe4;
+    --chalk-soft: #cdd8cc;
+    --chalk-yellow: #f2cf5b;
+    --wood: #8a5a35;
+    --wood-dark: #6b4426;
+    /* ink */
+    --ink: #2b2118;
+    --ink-soft: #5b4a3b;
+    --red-pen: #b2382f;
+    --line: rgb(43 33 24 / .16);
+
+    /* re-point the older tokens so every existing component follows */
+    --paper: var(--kraft);
+    --paper-alt: var(--pad);
+    --card: var(--sheet);
+    --green: var(--board);
+    --green-dark: var(--board-deep);
+    --green-soft: #e3e9df;
+    --indigo: var(--board);
+    --indigo-dark: var(--board-deep);
+    --indigo-soft: #e3e9df;
+    --sun: var(--board);
+    --sun-soft: var(--kraft-deep);
+    --problem-bg: var(--board);
+    --problem-ink: var(--chalk);
+    --radius: 6px;
+    --r-sm: 4px; --r-md: 6px; --r-lg: 8px;
+    --shadow: 0 1px 1px rgb(60 40 20 / .08), 0 6px 14px -6px rgb(60 40 20 / .22);
+    --shadow-lg: 0 2px 3px rgb(60 40 20 / .10), 0 18px 34px -14px rgb(60 40 20 / .40);
+    --font: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    --display: 'Bitter', Georgia, serif;
+    --hand: 'Kalam', 'Comic Neue', cursive;
+}
+
+/* ---------- browser surfaces ---------- */
+::selection { background: var(--chalk-yellow); color: var(--ink); }
+html { scrollbar-color: var(--wood) var(--kraft-deep); }
+body { background: var(--kraft); color: var(--ink); caret-color: var(--red-pen); font-size: 18px; }
+a { color: var(--board); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--red-pen); }
+:focus-visible { outline: 3px solid var(--red-pen); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--display); color: inherit; letter-spacing: -.01em; }
+h2 { font-weight: 700; font-size: clamp(30px, 4.6vw, 44px); line-height: 1.12; text-wrap: balance; }
+h3 { font-weight: 650; }
+.section-lead, .lead { text-wrap: pretty; max-width: 62ch; }
+code, pre, .kpi strong { font-variant-numeric: tabular-nums; }
+
+/* ---------- header: a strip of kraft with the board-and-chalk mark ---------- */
+.site-header { background: var(--kraft); backdrop-filter: none; border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset; }
+.brand { font-family: var(--display); font-weight: 800; }
+.brand-name { display: inline-flex; align-items: baseline; gap: 6px; }
+.brand-sep { color: var(--ink-soft); font-weight: 400; }
+.brand-fil { font-family: var(--hand); font-weight: 700; color: var(--red-pen); font-size: .95em; }
+.main-nav a { color: var(--ink-soft); border-radius: 4px; }
+.main-nav a:hover { background: var(--kraft-deep); color: var(--ink); }
+.lang { border: 1.5px solid var(--line); border-radius: 4px; }
+.lang button { color: var(--ink-soft); font-family: var(--font); }
+.lang button[aria-pressed="true"] { background: var(--board); color: var(--chalk); }
+
+/* ---------- buttons ---------- */
+.btn { border-radius: 4px; font-family: var(--font); }
+.btn-primary { background: var(--board); color: var(--chalk); box-shadow: 0 2px 0 var(--board-deep); }
+.btn-primary:hover { background: var(--board-deep); color: var(--chalk); }
+.btn-ghost { background: var(--sheet); border-color: var(--line); color: var(--ink); }
+
+/* ---------- hero: the chalkboard ---------- */
+.hero { background: var(--board); color: var(--chalk); border-bottom: 14px solid var(--wood); box-shadow: inset 0 -4px 0 var(--wood-dark); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    /* chalk dust: faint smudges where yesterday's lesson was erased */
+    background: radial-gradient(60% 40% at 18% 30%, rgb(255 255 255 / .05), transparent 70%), radial-gradient(40% 30% at 70% 75%, rgb(255 255 255 / .04), transparent 70%); }
+.hero h1 { color: var(--chalk); font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.04; }
+.hero-tagline { color: var(--chalk-yellow); font-family: var(--hand); font-weight: 700; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.25; }
+.hero .lead { color: var(--chalk-soft); }
+.hero a { color: var(--chalk); }
+.hero .btn-primary { background: var(--chalk-yellow); color: var(--board-deep); box-shadow: 0 2px 0 #b8952f; }
+.hero .btn-primary:hover { background: #f7dc7e; color: var(--board-deep); }
+.hero .btn-ghost { background: transparent; color: var(--chalk); border-color: rgb(243 239 228 / .4); }
+.hero-facts { color: var(--chalk-soft); }
+.hero-facts li::before { background: var(--chalk-yellow); border-radius: 1px; transform: rotate(45deg); width: 8px; height: 8px; }
+.hero .code pre { background: var(--board-deep); color: var(--chalk); border-color: rgb(243 239 228 / .18); }
+.hero h2, .hero h3, .hero strong { color: var(--chalk); }
+
+/* the example dashboard is a printout taped to the board */
+.hero-visual .browser { background: var(--sheet); border: 0; border-radius: 2px; transform: rotate(-1.4deg); box-shadow: 0 2px 2px rgb(0 0 0 / .18), 0 22px 40px -18px rgb(0 0 0 / .55); position: relative; overflow: visible; }
+.hero-visual .browser::before, .hero-visual .browser::after { content: ''; position: absolute; top: -12px; width: 92px; height: 26px; background: rgb(236 222 180 / .82); box-shadow: 0 1px 1px rgb(0 0 0 / .12); z-index: 2; }
+.hero-visual .browser::before { left: 18px; transform: rotate(-6deg); }
+.hero-visual .browser::after { right: 22px; transform: rotate(5deg); }
+.browser-bar { background: var(--kraft); border-color: var(--line); }
+.browser-bar i { background: var(--kraft-deep) !important; }
+.browser-bar span { background: var(--sheet); color: var(--ink-soft); border-radius: 2px; }
+.dash-side { background: var(--board); }
+.dash-side b { border-radius: 2px; background: rgb(243 239 228 / .22); }
+.dash-side b.on { background: var(--chalk-yellow); }
+.kpi, .chart { background: var(--kraft); border-radius: 3px; color: var(--ink); }
+.kpi strong { font-family: var(--display); color: var(--ink); }
+.chart .bars rect { fill: var(--kraft-deep); }
+.chart .line { stroke: var(--red-pen); }
+/* sticky notes instead of floating pills */
+.chip { border-radius: 2px; border: 0; background: var(--pad); color: var(--ink); font-family: var(--hand); font-weight: 700; font-size: 15px; box-shadow: 0 1px 1px rgb(0 0 0 / .15), 0 10px 18px -10px rgb(0 0 0 / .5); }
+.chip1 { transform: rotate(2deg); } .chip2 { transform: rotate(-3deg); } .chip3 { transform: rotate(1.5deg); }
+.chip .dot { border-radius: 50%; }
+
+/* ---------- sections ---------- */
+.section { background: var(--kraft); }
+/* "alt" sections are a yellow pad sheet: blue rules and the red margin line */
+.section.alt, .desk { background-color: var(--pad);
+    background-image: linear-gradient(90deg, transparent 0 calc(max(16px, (100% - 1120px) / 2) - 18px), var(--pad-margin) 0 calc(max(16px, (100% - 1120px) / 2) - 16px), transparent 0),
+        repeating-linear-gradient(180deg, transparent 0 33px, var(--pad-rule) 33px 34px); }
+.section h2 { color: var(--ink); }
+.section-lead { color: var(--ink-soft); }
+
+/* the problem: back on the board, written in chalk */
+.problem { background: var(--board); color: var(--chalk); border-top: 14px solid var(--wood); }
+.problem h2 { color: var(--chalk); }
+.problem .section-lead, .problem-close { color: var(--chalk-soft); }
+.stat { background: transparent; border: 1.5px dashed rgb(243 239 228 / .35); box-shadow: none; border-radius: 3px; color: var(--chalk); }
+.stat-figure { color: var(--chalk-yellow); font-family: var(--display); }
+.stat-label { color: var(--chalk); }
+.stat-source, .stat-source a, .todo-hint { color: var(--chalk-soft); }
+.todo { background: rgb(242 207 91 / .06); border-color: rgb(242 207 91 / .5); }
+
+/* paper cards: bond paper sheets, flat, square-ish corners */
+.card, .feature, .evidence, .accordion details, .steps-panel, .nw-card, .callout { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); }
+.card-icon { background: transparent; color: var(--board); width: auto; height: auto; justify-content: start; margin-bottom: 10px; border-radius: 0; }
+.card p, .feature p { color: var(--ink-soft); }
+.feature svg { color: var(--board); }
+.feature h3, .card h3 { font-family: var(--display); }
+
+/* "Who it's for" and features read like a ruled list, not a grid of identical tiles */
+.feature-grid { gap: 0; border-top: 1.5px solid var(--ink); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.feature { background: transparent; box-shadow: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; padding: 22px 12px 22px 0; }
+.feature svg { grid-row: span 2; margin: 2px 0 0; }
+.feature p { margin-top: 4px; }
+
+.evidence .type, .nw-tag { background: transparent; color: var(--red-pen); border: 1.5px solid currentColor; border-radius: 2px; font-family: var(--hand); font-weight: 700; }
+
+/* the teacher's voice */
+.quote blockquote p { font-family: var(--hand); font-weight: 700; color: var(--ink); font-size: clamp(24px, 3vw, 32px); line-height: 1.35; }
+.quote figcaption { color: var(--ink-soft); }
+
+/* install steps: numbers written by hand in a circle of red pen */
+.steps > li::before { background: transparent; color: var(--red-pen); border: 2px solid var(--red-pen); font-family: var(--hand); font-weight: 700; font-size: 24px; border-radius: 50% 46% 52% 48%; }
+.steps h4 { font-family: var(--display); }
+.before { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); }
+.checklist li::before { border-color: var(--board); border-radius: 2px; }
+.checklist li::after { border-color: var(--red-pen); }
+.shot { border-color: var(--line); background: var(--kraft); border-radius: 3px; font-family: var(--hand); }
+
+/* commands are written on a small board */
+.code pre { background: var(--board); color: var(--chalk); border: 0; border-bottom: 6px solid var(--wood); border-radius: 3px; }
+.copy { background: var(--chalk-yellow); color: var(--board-deep); border-radius: 3px; }
+.copy:hover { background: #f7dc7e; }
+
+/* tables: a class record */
+table { background: var(--sheet); border: 1px solid var(--line); }
+th { font-family: var(--display); }
+thead th { background: var(--kraft-deep); color: var(--ink); }
+
+/* story sections */
+.scene .time { font-family: var(--hand); font-weight: 700; font-size: 18px; color: var(--red-pen); background: transparent; padding: 0; border-radius: 0; }
+.scene h3 { font-family: var(--display); color: var(--ink); }
+.scene-note { color: var(--board) !important; }
+.paper { border-radius: 2px; background: var(--sheet); border-color: var(--line); }
+.paper svg { stroke: var(--board); }
+.desk-done .paper { background: var(--pad); }
+.desk-caption { font-family: var(--display); color: var(--ink); }
+.seg { background: var(--sheet); border-color: var(--line); border-radius: 4px; }
+.seg button { border-radius: 3px; font-family: var(--font); }
+.seg-ind { background: var(--board); box-shadow: none; border-radius: 3px; }
+.net-fig .links path, .net-fig .node rect, .net-fig .node path { stroke: var(--board); }
+.net-fig .lbl { font-family: var(--hand); fill: var(--red-pen); font-weight: 700; }
+
+.nw-tabs button { border-radius: 3px; font-family: var(--font); }
+.nw-tabs button[aria-selected="true"] { background: var(--board); color: var(--chalk); }
+.nw-mock { background: var(--kraft); border-radius: 2px; }
+
+/* footer: the wooden ledge under the board */
+.site-footer { background: var(--board-deep); color: var(--chalk-soft); border-top: 14px solid var(--wood); }
+.site-footer a { color: var(--chalk); }
+.site-footer .brand-sep { color: var(--chalk-soft); }
+.site-footer .brand-fil { color: var(--chalk-yellow); }
+.site-footer .lang button { color: var(--chalk-soft); }
+.site-footer .lang button[aria-pressed="true"] { background: var(--chalk-yellow); color: var(--board-deep); }
+.toast { background: var(--board); color: var(--chalk); border-radius: 3px; }
+.progress { background: var(--red-pen); }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-visual .browser, .chip { transform: none; }
+}
+
+/* no fake window controls on command boxes: it's a board, not a terminal costume */
+.code::before { display: none; }
+.code pre { padding-top: 16px !important; }
+.hero .dl-note, .hero .hero-how, .hero p:not(.hero-tagline) { color: var(--chalk-soft); }
+.hero .hero-how a, .hero .dl-note a { color: var(--chalk); }
