@@ -1,0 +1,156 @@
+/* classroom.css — playful stationery layer (hero, install, guides, FAQ, footer).
+   Not applied to #new, #requirements, #hosting (owned by other files). */
+:root {
+    --cl-tape: rgb(242 220 150 / .72);
+    --cl-pin: var(--red-pen);
+    --cl-sticky: #fbe98a;
+    --cl-sticky-ink: #2b2118;
+    --cl-pen: var(--red-pen);
+    --cl-pencil: #e2a52b;
+    --cl-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-color-scheme: dark) {
+    :root { --cl-tape: rgb(200 180 120 / .45); --cl-sticky: #e9d677; }
+}
+
+/* ---------- decorative layer ---------- */
+.cl-deco { position: absolute; pointer-events: none; z-index: 0; color: var(--ink); opacity: .9; }
+.cl-deco svg { display: block; width: 100%; height: auto; overflow: visible; }
+section { position: relative; }
+section > .wrap { position: relative; z-index: 1; }
+.hero, #install, #faq, #features, #who, #download, #contribute { overflow-x: clip; }
+.cl-pencil { width: 150px; right: 2%; top: 18px; transform: rotate(-14deg); }
+.cl-ruler { width: 210px; left: -30px; bottom: 6px; transform: rotate(4deg); opacity: .8; }
+.cl-eraser { width: 64px; right: 6%; bottom: 20px; transform: rotate(12deg); }
+.cl-pen { width: 130px; left: 3%; top: 24px; transform: rotate(18deg); }
+.cl-chalk { width: 70px; right: 4%; top: 30px; transform: rotate(-8deg); }
+@media (max-width: 767px) {
+    .cl-deco { opacity: .35; }
+    .cl-pencil { width: 90px; } .cl-ruler { width: 130px; } .cl-pen { width: 80px; } .cl-eraser, .cl-chalk { width: 44px; }
+}
+
+/* ---------- hand-drawn pen marks ---------- */
+.cl-mark { position: relative; display: inline-block; }
+.cl-underline { position: absolute; left: -2%; width: 104%; bottom: -.32em; height: .5em; pointer-events: none; color: var(--cl-pen); overflow: visible; }
+.cl-underline path, .cl-draw path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--cl-ease) calc(150ms + var(--i, 0) * 60ms); }
+.cl-in .cl-underline path, .cl-in.cl-draw path, .cl-in .cl-draw path { stroke-dashoffset: 0; }
+.hero .cl-underline { color: var(--chalk-yellow); }
+.cl-arrow { width: 64px; height: 44px; color: var(--cl-pen); display: block; margin: 4px 0 -6px 12px; }
+
+/* ---------- pins & tape ---------- */
+.cl-pinned, .cl-taped { position: relative; }
+.cl-pinned::after { content: ''; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff8 0 2px, transparent 3px), var(--cl-pin); box-shadow: 0 3px 3px rgb(0 0 0 / .3); z-index: 2; }
+.cl-taped::before { content: ''; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; transform: rotate(-3deg);
+    background: var(--cl-tape); box-shadow: 0 1px 2px rgb(0 0 0 / .12); z-index: 2; }
+
+/* manila guide paper */
+.cl-manila { background: var(--kraft-deep) !important; color: var(--ink); border: 1px solid var(--line) !important;
+    background-image: linear-gradient(transparent 31px, var(--pad-rule) 32px) !important; background-size: 100% 32px !important; }
+
+/* ---------- sticky notes ---------- */
+.cl-sticky { background: var(--cl-sticky) !important; color: var(--cl-sticky-ink) !important; border: 0 !important; border-radius: 2px !important;
+    box-shadow: 0 2px 2px rgb(0 0 0 / .12), 0 14px 22px -12px rgb(0 0 0 / .45) !important; transform: rotate(var(--rot, -1.2deg));
+    transition: transform 200ms ease, box-shadow 200ms ease; }
+.cl-sticky h3, .cl-sticky p, .cl-sticky li, .cl-sticky .time { color: var(--cl-sticky-ink) !important; }
+.cl-sticky a:not(.btn) { color: #7a1f18; }
+.cl-sticky h3 { font-family: var(--hand); font-size: 1.35em; }
+.cl-tilt-r { --rot: 1.4deg; } .cl-tilt-l { --rot: -1.6deg; }
+
+/* cards → index cards with pins */
+#who .card, #contribute .card, #features .feature { transform: rotate(var(--rot, 0deg)); }
+#who .card:nth-child(odd), #features .feature:nth-child(3n+1), #contribute .card:nth-child(even) { --rot: -.8deg; }
+#who .card:nth-child(even), #features .feature:nth-child(3n+2), #contribute .card:nth-child(odd) { --rot: .7deg; }
+#features .feature { background-image: linear-gradient(var(--pad-margin), var(--pad-margin)), linear-gradient(transparent 27px, var(--pad-rule) 28px);
+    background-size: 100% 2px, 100% 28px; background-repeat: no-repeat, repeat; background-position: 0 44px, 0 46px; }
+
+/* quote → big sticky */
+.quote-section .quote { max-width: 640px; margin-inline: auto; padding: clamp(20px, 5vw, 36px); }
+.quote-section blockquote p { font-family: var(--hand); font-size: clamp(1.15rem, 3.4vw, 1.5rem); }
+
+/* ---------- install: hand-drawn path ---------- */
+.steps-panel { overflow: visible; }
+.steps-panel .tl { background: none !important; width: 6px; }
+.steps-panel .tl::after { background: none !important; }
+.cl-path { position: absolute; left: calc(clamp(18px, 4vw, 32px) + 13px); top: clamp(18px, 4vw, 32px); bottom: clamp(18px, 4vw, 32px); width: 20px; pointer-events: none; z-index: 0; color: var(--cl-pen); }
+.cl-path svg { width: 100%; height: 100%; }
+.cl-path .cl-path-base { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; }
+.cl-path .cl-path-ink { will-change: stroke-dashoffset; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--fill, 0)); }
+.steps-panel .steps > li::before { background: var(--sheet) !important; color: var(--ink) !important; font-family: var(--hand); font-size: 24px;
+    border: 2.5px solid var(--ink); border-radius: 52% 48% 55% 45% / 48% 55% 45% 52% !important; box-shadow: 0 0 0 5px var(--card) !important;
+    transition: transform .45s var(--cl-ease), background-color .3s, color .3s; }
+.steps-panel .steps > li.in::before { background: var(--cl-sticky) !important; transform: rotate(-6deg) scale(1.08); border-color: var(--cl-pen); }
+.steps-panel .steps > li > div { transition: opacity 400ms var(--cl-ease), translate 400ms var(--cl-ease); }
+.cl-js .steps-panel .steps > li:not(.in) > div { opacity: .55; translate: 6px 0; }
+.steps-panel .steps h4 { font-family: var(--display); }
+
+/* before-you-start checklist & help → sticky notes */
+.before.cl-sticky, .help.cl-sticky { padding: clamp(18px, 4vw, 28px); }
+.before.cl-sticky .checklist li::marker { color: var(--cl-pen); }
+
+/* troubleshooting / FAQ → manila guide sheets */
+#faq .accordion details, #trouble details { margin-bottom: 18px; }
+#faq .accordion details:nth-child(odd), #trouble details:nth-child(odd) { transform: rotate(-.35deg); }
+#faq .accordion details:nth-child(even), #trouble details:nth-child(even) { transform: rotate(.35deg); }
+#faq summary, #trouble summary { min-height: 44px; }
+#faq details[open] summary, #trouble details[open] summary { text-decoration: underline wavy var(--cl-pen) 1.5px; text-underline-offset: 6px; }
+#faq details > p, #trouble details > div { animation: cl-unfold .35s var(--cl-ease); }
+@keyframes cl-unfold { from { opacity: 0; translate: 0 -6px; } }
+
+/* code blocks taped down */
+#install .code, #download .code { margin-top: 18px; }
+
+/* download cards pinned */
+#download .download-grid > * { position: relative; }
+
+/* ---------- footer: ruler edge ---------- */
+.site-footer { position: relative; border-top: 0 !important; }
+.site-footer::before { content: ''; display: block; height: 22px; background-color: var(--cl-pencil);
+    background-image: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 10px), repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 50px);
+    background-size: 100% 7px, 100% 13px; background-repeat: repeat-x; opacity: .85; }
+
+/* nav: pen underline on hover */
+.main-nav a { background-image: linear-gradient(var(--cl-pen), var(--cl-pen)); background-size: 0 2px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .3s var(--cl-ease); }
+.btn:active { transform: scale(.97); transition: transform 160ms var(--cl-ease); }
+.main-nav a:hover, .main-nav a:focus-visible { background-size: 100% 2px; }
+
+/* scroll reveal */
+.cl-reveal { opacity: 0; transition-delay: calc(var(--i, 0) * 70ms); translate: 0 18px; transition: opacity .6s var(--cl-ease), translate .6s var(--cl-ease); }
+.cl-reveal.cl-in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-deco, .cl-sticky, #who .card, #features .feature, #contribute .card, .cl-reveal, .steps-panel .steps > li::before { animation: none !important; transition: none !important; }
+    .cl-reveal { opacity: 1; translate: none; }
+    .cl-js .steps-panel .steps > li:not(.in) > div { opacity: 1; translate: none; }
+    .cl-underline path, .cl-draw path, .cl-path .cl-path-ink { will-change: stroke-dashoffset; transition: none; stroke-dashoffset: 0 !important; }
+    #faq details > p, #trouble details > div { animation: none; }
+}
+
+/* ---------- pass 3: papers being pinned ---------- */
+.cl-drop { opacity: 0; translate: 0 -18px; rotate: -2.5deg; scale: 1.02;
+    transition: opacity 260ms ease-out, translate 460ms var(--cl-ease), rotate 520ms var(--cl-ease), scale 460ms var(--cl-ease), box-shadow 200ms ease; }
+.cl-drop.cl-in { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+.cl-drop.cl-in:not(.cl-done) { transition-delay: calc(var(--i, 0) * 60ms); }
+.cl-drop:nth-child(even) { rotate: 2.5deg; }
+.cl-drop.cl-in:nth-child(even) { rotate: 0deg; }
+
+/* sway + lift on hover (mouse) and press (touch), 200ms */
+.cl-done { transition: translate 200ms ease, rotate 200ms ease, box-shadow 200ms ease; }
+.cl-hov .cl-done:is(.cl-pinned, .cl-sticky, .cl-taped):hover,
+.cl-done:is(.cl-pinned, .cl-sticky, .cl-taped):active,
+.cl-sticky.cl-done:focus-within { translate: 0 -4px; rotate: -1.2deg; box-shadow: var(--shadow-lg); }
+.cl-hov .cl-done:is(.cl-pinned, .cl-sticky, .cl-taped):nth-child(even):hover,
+.cl-done:is(.cl-pinned, .cl-sticky, .cl-taped):nth-child(even):active { rotate: 1.2deg; }
+#faq details.cl-done:hover, #trouble details.cl-done:hover, #faq details.cl-done:active, #trouble details.cl-done:active { rotate: 0deg; translate: 0 -2px; }
+
+/* drawings: one entrance wiggle, then still */
+.cl-deco { opacity: 0; transition: opacity 300ms ease-out; }
+.cl-deco.cl-in { opacity: .9; animation: cl-wiggle 700ms var(--cl-ease) 1 both; }
+@media (max-width: 767px) { .cl-deco.cl-in { opacity: .35; } }
+@keyframes cl-wiggle { 0% { rotate: -8deg; translate: 0 10px; } 40% { rotate: 5deg; translate: 0 0; } 70% { rotate: -2deg; } 100% { rotate: 0deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-drop, .cl-drop:nth-child(even) { opacity: 1; translate: none; rotate: none; scale: none; transition: none !important; }
+    .cl-deco, .cl-deco.cl-in { opacity: .9; animation: none !important; transition: none; }
+    .cl-done, .cl-hov .cl-done:hover, .cl-done:active { transition: none !important; translate: none !important; rotate: none !important; }
+}

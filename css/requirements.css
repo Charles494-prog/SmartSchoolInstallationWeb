@@ -1,0 +1,162 @@
+/*
+ * Requirements + Recommended setups: classroom stationery.
+ * Manila cards with pushpins, pen marks that draw in once, a lined sheet with a
+ * highlighter swipe, and a pen circle for the picked school size.
+ * Reuses theme.css tokens; owns nothing outside #requirements / #hosting.
+ */
+.rq {
+    --rq-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --rq-ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+    --rq-manila: var(--kraft-deep, #e7d8bb);
+    --rq-highlight: rgb(242 207 91 / .55);   /* chalk-yellow highlighter */
+    --rq-pen-blue: #2f4f86;                   /* ballpen blue, 7.9:1 on manila */
+    --rq-pen-red: var(--red-pen, #b2382f);
+}
+.rq .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- pushpin ---- */
+.rq-pin { position: absolute; top: -14px; left: 50%; width: 34px; height: 34px; translate: -50% 0; pointer-events: none; }
+.rq-pin-head { fill: var(--rq-pen-red); }
+.rq-pin-shine { fill: rgb(255 255 255 / .45); }
+.rq-pin-needle { stroke: #8b8b8b; stroke-width: 2; stroke-linecap: round; }
+.rq-pin-shadow { fill: rgb(60 40 20 / .18); }
+
+/* ---- mode cards ---- */
+.rq-cards { display: grid; gap: 2rem 1.5rem; margin-top: 2.25rem; }
+@media (min-width: 760px) { .rq-cards { grid-template-columns: 1fr 1fr; } }
+.rq-card {
+    position: relative; padding: 1.75rem 1.25rem 1.25rem; border-radius: var(--r-sm, 4px);
+    background: var(--rq-manila); color: var(--ink);
+    background-image: radial-gradient(rgb(120 90 50 / .06) 1px, transparent 1.4px);
+    background-size: 7px 7px; box-shadow: var(--shadow);
+    rotate: -.6deg;
+}
+.rq-card-b { rotate: .7deg; }
+.rq-card h3 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 1rem; text-align: center; }
+.rq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+.rq-list li { display: grid; grid-template-columns: 2rem 1fr; column-gap: .6rem; align-items: start; }
+.rq-k { grid-column: 2; font-weight: 700; font-size: .92rem; color: var(--ink-soft); }
+.rq-v { grid-column: 2; line-height: 1.45; }
+.rq-mark { grid-row: 1 / span 2; width: 2rem; height: 2rem; overflow: visible; }
+.rq-mark path { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+.rq-mark[data-kind="check"] path { stroke: var(--rq-pen-blue); }
+.rq-mark[data-kind="cross"] path { stroke: var(--rq-pen-red); }
+.rq-mark[data-kind="note"] path { stroke: var(--ink-soft); }
+/* Drawn once, on first sight. Explanatory and rare, so a little longer is fine. */
+.rq-drawn .rq-mark path { stroke-dashoffset: 0; transition: stroke-dashoffset 420ms var(--rq-ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
+.rq-drawn .rq-mark path + path { transition-delay: calc(var(--i, 0) * 60ms + 160ms); }
+.no-js .rq-mark path, .rq-static .rq-mark path { stroke-dashoffset: 0; }
+
+.rq-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.25rem; font-family: var(--hand); color: var(--ink-soft); }
+.rq-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.rq-legend .rq-mark { width: 1.3rem; height: 1.3rem; }
+.rq-legend .rq-mark path { stroke-dashoffset: 0; }
+
+/* ---- sticky note ---- */
+.rq-sticky {
+    position: relative; max-width: 26rem; margin: 1.75rem 0 2rem auto; padding: 1.6rem 1.25rem 1.1rem;
+    background: var(--pad, #fbf4cf); color: var(--ink); box-shadow: var(--shadow-lg); rotate: 1.2deg;
+    border-radius: 2px 2px 14px 2px;
+}
+.rq-sticky h3 { font-family: var(--hand); font-size: 1.25rem; margin: 0 0 .35rem; color: var(--rq-pen-red); }
+.rq-sticky p { margin: 0; font-family: var(--hand); font-size: 1.08rem; line-height: 1.45; }
+
+/* ---- size picker ---- */
+.rq-picker { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+.rq-picker legend { font-weight: 700; margin-bottom: .6rem; padding: 0; }
+.rq-picker-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+@media (min-width: 560px) { .rq-picker-btns { grid-template-columns: repeat(4, auto); justify-content: start; } }
+.rq-picker button {
+    min-height: 44px; padding: .5rem 1rem; font: inherit; font-weight: 700; color: var(--ink);
+    background: var(--sheet, #fffdf6); border: 2px solid var(--line); border-radius: 999px; cursor: pointer;
+    transition: transform 160ms var(--rq-ease-out), background-color 160ms ease, border-color 160ms ease;
+}
+.rq-picker button:active { transform: scale(.97); }
+.rq-picker button[aria-pressed="true"] { background: var(--board); border-color: var(--board); color: var(--chalk); }
+.rq-picker button:focus-visible, .rq-term:focus-visible, .rq-table tbody tr:focus-visible { outline: 3px solid var(--rq-pen-blue); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .rq-picker button:hover:not([aria-pressed="true"]) { border-color: var(--ink-soft); } }
+.rq-picker-out { min-height: 1.5em; margin: .6rem 0 0; font-family: var(--hand); color: var(--ink-soft); }
+
+/* ---- lined notebook sheet ---- */
+.rq-sheet {
+    position: relative; padding: 1rem .75rem 1rem 1.25rem; border-radius: var(--r-sm, 4px);
+    background-color: var(--sheet, #fffdf6);
+    background-image:
+        linear-gradient(90deg, transparent .55rem, var(--pad-margin) .55rem, var(--pad-margin) calc(.55rem + 2px), transparent calc(.55rem + 2px)),
+        repeating-linear-gradient(transparent 0 1.7rem, var(--pad-rule) 1.7rem calc(1.7rem + 1px));
+    box-shadow: var(--shadow);
+}
+.rq-table, #hosting .rq-table { width: 100%; min-width: 0; border-collapse: collapse; background: transparent; }
+.rq-table th, .rq-table td { text-align: left; vertical-align: top; padding: .7rem .6rem; border: 0; background: transparent; }
+.rq-table thead th { font-family: var(--display); font-size: .95rem; border-bottom: 2px solid var(--ink); }
+.rq-table tbody tr { cursor: pointer; }
+.rq-table tbody th { position: relative; font-weight: 700; }
+/* Highlighter: a swipe painted left-to-right behind the row text. Hover is frequent, so it stays quick. */
+.rq-table tbody tr > * {
+    background-image: linear-gradient(100deg, transparent 0 .2rem, var(--rq-highlight) .4rem calc(100% - .4rem), transparent calc(100% - .2rem));
+    background-repeat: no-repeat; background-position: 0 55%; background-size: 0% 72%;
+    transition: background-size 220ms var(--rq-ease-out);
+}
+.rq-table tbody tr.is-hl > *, .rq-table tbody tr:focus-visible > * { background-size: 100% 72%; }
+@media (hover: hover) and (pointer: fine) { .rq-table tbody tr:hover > * { background-size: 100% 72%; } }
+.rq-table tbody tr.is-hl > :nth-child(2), .rq-table tbody tr:hover > :nth-child(2) { transition-delay: 30ms; }
+.rq-table tbody tr.is-hl > :nth-child(n+3), .rq-table tbody tr:hover > :nth-child(n+3) { transition-delay: 60ms; }
+
+/* Pen circle around the size of a picked row */
+.rq-circle { position: absolute; inset: -.1rem -.35rem; width: calc(100% + .7rem); height: calc(100% + .2rem); overflow: visible; pointer-events: none; }
+.rq-circle path { fill: none; stroke: var(--rq-pen-red); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rq-circle { opacity: 0; clip-path: inset(-20% 100% -20% -20%); transition: opacity 120ms ease, clip-path 450ms var(--rq-ease-io); }
+.rq-picked .rq-circle { opacity: 1; clip-path: inset(-20% -20% -20% -20%); }
+
+/* Stacked cards below 760px: no horizontal scroll */
+@media (max-width: 759.98px) {
+    .rq-sheet { padding: .75rem .5rem .75rem 1.1rem; }
+    .rq-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .rq-table, .rq-table tbody, .rq-table tr, .rq-table th, .rq-table td { display: block; width: 100%; }
+    .rq-table tbody tr { padding: .5rem 0 .75rem; border-bottom: 1px dashed var(--line); }
+    .rq-table tbody tr:last-child { border-bottom: 0; }
+    .rq-table tbody th, .rq-table td { padding: .3rem .5rem; }
+    .rq-table tbody th { width: max-content; max-width: 100%; font-size: 1.05rem; }
+    .rq-table td[data-label]::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
+}
+
+/* ---- jargon notes ---- */
+.rq-words { margin-top: 1.75rem; }
+.rq-words h3 { font-size: 1rem; margin: 0 0 .6rem; }
+.rq-words-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.rq-words-list li { position: relative; }
+.rq-term {
+    min-height: 44px; padding: .4rem .9rem; font: inherit; font-weight: 700; color: var(--ink); cursor: help;
+    background: transparent; border: 0; text-decoration: underline dotted 2px; text-underline-offset: 4px;
+    transition: transform 160ms var(--rq-ease-out);
+}
+.rq-term:active { transform: scale(.97); }
+.rq-tip {
+    position: absolute; z-index: 5; left: 0; top: calc(100% + 4px); width: min(17rem, calc(100vw - 2.5rem));
+    padding: .7rem .85rem; background: var(--pad, #fbf4cf); color: var(--ink); box-shadow: var(--shadow-lg);
+    font-family: var(--hand); font-size: 1rem; line-height: 1.4; border-radius: 2px;
+    transform-origin: top left; rotate: -1deg;
+    opacity: 0; transform: scale(.96) translateY(-2px); visibility: hidden;
+    transition: opacity 150ms var(--rq-ease-out), transform 150ms var(--rq-ease-out), visibility 0s 150ms;
+}
+.rq-words-list li:nth-last-child(-n+2) .rq-tip { left: auto; right: 0; transform-origin: top right; }
+.rq-term[aria-expanded="true"] + .rq-tip, .rq-term:focus-visible + .rq-tip {
+    opacity: 1; transform: none; visibility: visible; transition: opacity 150ms var(--rq-ease-out), transform 150ms var(--rq-ease-out), visibility 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+    .rq-words-list li:hover .rq-tip { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+}
+
+/* ---- reduced motion: keep meaning, drop movement ---- */
+@media (prefers-reduced-motion: reduce) {
+    .rq-mark path, .rq-circle path { stroke-dashoffset: 0 !important; transition: none !important; }
+    .rq-circle { opacity: 0; transition: opacity 150ms ease; }
+    .rq-picked .rq-circle { opacity: 1; }
+    .rq-table tbody tr > * { transition: none; }
+    .rq-tip, .rq-picker button, .rq-term { transform: none !important; transition: opacity 150ms ease, visibility 0s; }
+}
+
+/* Keep word notes inside the screen on phones */
+#hosting { overflow-x: clip; }
+.rq-tip { max-width: min(18rem, calc(100vw - 2.5rem)); }
