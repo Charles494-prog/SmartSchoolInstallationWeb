@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>E-School | E-Skwela</title>
-    <meta name="description" content="E-School – free, open-source school management for every Filipino school, online or offline.">
+    <title>E-Skwela · E-Skwela</title>
+    <meta name="description" content="E-Skwela – free, open-source school management for every Filipino school, online or offline.">
     <meta name="theme-color" content="#24392f">
     <meta name="color-scheme" content="light">
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@
     <div class="wrap header-inner">
         <a href="#top" class="brand">
             <img src="assets/logo.svg" alt="" width="36" height="36">
-            <span class="brand-name">E-School <span class="brand-sep" aria-hidden="true">|</span> <span class="brand-fil" lang="tl">E-Skwela</span></span>
+            <span class="brand-name"><span class="brand-main" lang="tl">E-Skwela</span> <span class="brand-sub">E-School</span></span>
         </a>
         <nav class="main-nav" data-i18n-attr="aria-label:nav.label">
             <a href="#day" data-i18n="nav.day"></a>
@@ -45,7 +45,7 @@
 </header>
 
 <main id="main">
-    <noscript><p class="noscript">E-School needs JavaScript to show this page. Please turn it on. / Kailangan ng JavaScript para makita ang page na ito.</p></noscript>
+    <noscript><p class="noscript">E-Skwela needs JavaScript to show this page. Please turn it on. / Kailangan ng JavaScript para makita ang page na ito.</p></noscript>
 
     <!-- Hero -->
     <section class="hero" id="top">
@@ -56,7 +56,7 @@
             <p class="lead" data-i18n="hero.subtitle"></p>
             <div class="hero-cta" id="hero-download">
                 <!-- Filled by js/app.js from data/release.json and the visitor's OS:
-                     Windows → one "Download E-School for Windows" button;
+                     Windows → one "Download E-Skwela for Windows" button;
                      Linux/Mac → the one-command Linux install. -->
             </div>
             <p class="hero-how"><a href="#install" data-i18n="hero.install"></a></p>
@@ -301,8 +301,68 @@
         <div class="wrap">
             <h2 id="new-title" data-i18n="new.title"></h2>
             <p class="section-lead" data-i18n="new.lead"></p>
-            <div class="nw-tabs" role="tablist" data-i18n-attr="aria-label:new.title"><button type="button" role="tab" data-filter="all" aria-selected="true"><span data-i18n="new.tab_all"></span><small>14</small></button><button type="button" role="tab" data-filter="teach" aria-selected="false"><span data-i18n="new.tab_teach"></span><small>3</small></button><button type="button" role="tab" data-filter="office" aria-selected="false"><span data-i18n="new.tab_office"></span><small>4</small></button><button type="button" role="tab" data-filter="records" aria-selected="false"><span data-i18n="new.tab_records"></span><small>4</small></button><button type="button" role="tab" data-filter="family" aria-selected="false"><span data-i18n="new.tab_family"></span><small>3</small></button></div>
+            <div class="nw-tabs" role="tablist" data-i18n-attr="aria-label:new.title"><button type="button" role="tab" data-filter="all" aria-selected="true"><span data-i18n="new.tab_all"></span><small>29</small></button><button type="button" role="tab" data-filter="added" aria-selected="false"><span data-i18n="new.tab_added"></span><small>3</small></button><button type="button" role="tab" data-filter="soon" aria-selected="false"><span data-i18n="new.tab_soon"></span><small>12</small></button><button type="button" role="tab" data-filter="teach" aria-selected="false"><span data-i18n="new.tab_teach"></span><small>3</small></button><button type="button" role="tab" data-filter="office" aria-selected="false"><span data-i18n="new.tab_office"></span><small>4</small></button><button type="button" role="tab" data-filter="records" aria-selected="false"><span data-i18n="new.tab_records"></span><small>4</small></button><button type="button" role="tab" data-filter="family" aria-selected="false"><span data-i18n="new.tab_family"></span><small>3</small></button></div>
             <div class="nw-grid" id="nw-grid">
+                <article class="nw-card nw-added" data-group="added">
+                    <div class="nw-mock"><div class="m-names" aria-hidden="true"><span class="nm-full">Juan Miguel dela Cruz Jr.</span><span class="nm-parts"><b>Juan Miguel</b><b>—</b><b>dela Cruz</b><b>Jr.</b></span></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_added"></span><h3 data-i18n="new.names.t"></h3><p data-i18n="new.names.d"></p></div>
+                </article>
+                <article class="nw-card nw-added" data-group="added">
+                    <div class="nw-mock"><div class="m-dbl" aria-hidden="true"><span class="dbl-btn">Save</span><span class="dbl-tap t1"></span><span class="dbl-tap t2"></span><span class="dbl-ok">✓ Saved once</span></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_added"></span><h3 data-i18n="new.nodouble.t"></h3><p data-i18n="new.nodouble.d"></p></div>
+                </article>
+                <article class="nw-card nw-added" data-group="added">
+                    <div class="nw-mock"><div class="m-net" aria-hidden="true"><span class="net-bar"></span><span class="net-msg"></span><i class="net-dot"></i></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_added"></span><h3 data-i18n="new.offline.t"></h3><p data-i18n="new.offline.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-pass" aria-hidden="true"><div class="pass"><i class="pass-qr"></i><em></em><em class="s"></em></div><span class="pass-in">IN 9:02</span><span class="pass-out">OUT 10:15</span><span class="pass-used">USED</span></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.visitor.t"></h3><p data-i18n="new.visitor.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-sign" aria-hidden="true"><div class="sg s1"><em></em><em class="s"></em></div><div class="sg s2"><em></em><em class="s"></em></div><div class="sg s3"><em></em><em class="s"></em></div><span class="sg-count">3 → 0</span></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.sign.t"></h3><p data-i18n="new.sign.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-grace" aria-hidden="true"><div class="gr-track"><i class="gr-grace"></i><i class="gr-hand"></i></div><div class="gr-row"><span class="gr-p">P</span><span class="gr-p">P</span><span class="gr-l">L</span></div></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.grace.t"></h3><p data-i18n="new.grace.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-form" aria-hidden="true"><b class="fm-h">SF9</b><span class="fm-l l1"></span><span class="fm-l l2"></span><span class="fm-l l3"></span><span class="fm-l l4"></span><span class="fm-stamp">Ready</span></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.forms.t"></h3><p data-i18n="new.forms.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-units" aria-hidden="true"><span class="un u1">3</span><span class="un u2">3</span><span class="un u3">2</span><span class="un u4">1</span><b class="un-total">9 units</b></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.college.t"></h3><p data-i18n="new.college.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-sync" aria-hidden="true"><i class="sy-pc"></i><i class="sy-dot d1"></i><i class="sy-dot d2"></i><i class="sy-dot d3"></i><i class="sy-cloud"></i></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.sync.t"></h3><p data-i18n="new.sync.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-sched" aria-hidden="true"><div class="sc-col"><i></i><i class="brk"></i><i></i></div><div class="sc-col pm"><i></i><i class="brk"></i><i></i></div><span class="sc-lbl">AM · PM</span></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.schedule.t"></h3><p data-i18n="new.schedule.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-drag" aria-hidden="true"><div class="dg-term">Term 1</div><div class="dg-item a">Activity 1</div><div class="dg-item b">Activity 2</div></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.cards.t"></h3><p data-i18n="new.cards.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-cert" aria-hidden="true"><div class="ct"><em></em><em class="s"></em><i class="ct-seal"></i></div></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.certs.t"></h3><p data-i18n="new.certs.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-ledger" aria-hidden="true"><p><span>Tuition</span><b>₱4,500</b></p><p><span>Payment</span><b>−₱4,500</b></p><p class="lg-new"><span>Correction</span><b>+₱100</b></p><i class="lg-lock"></i></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.ledger.t"></h3><p data-i18n="new.ledger.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-phone" aria-hidden="true"><div class="ph"><i class="ph-n"></i><em></em><em class="s"></em></div></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.mobile.t"></h3><p data-i18n="new.mobile.d"></p></div>
+                </article>
+                <article class="nw-card nw-soon" data-group="soon">
+                    <div class="nw-mock"><div class="m-backup" aria-hidden="true"><div class="bk-track"><i class="bk-knob"></i></div><span class="bk-txt">365 copies</span></div></div>
+                    <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_soon"></span><h3 data-i18n="new.backup.t"></h3><p data-i18n="new.backup.d"></p></div>
+                </article>
                 <article class="nw-card" data-group="records">
                     <div class="nw-mock" aria-hidden="true"><div class="m-tt"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c2"></i><i class="c4"></i><i class="c1"></i><i class="c5"></i><i class="c3"></i><i class="c3"></i><i class="c1"></i><i class="c5"></i><i class="c2"></i><i class="c4"></i><i class="c4"></i><i class="c5"></i><i class="c2"></i><i class="c3"></i><i class="c1"></i></div></div>
                     <div class="nw-body"><span class="nw-tag" data-i18n="new.tab_records"></span><h3 data-i18n="new.timetable.t"></h3><p data-i18n="new.timetable.d"></p></div>
@@ -459,9 +519,9 @@
                 <div>
                     <p data-i18n="download.checksum_text"></p>
                     <p><strong>Windows</strong> (PowerShell)</p>
-                    <div class="code"><pre><code>Get-FileHash .\E-School-Setup.exe -Algorithm SHA256</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
+                    <div class="code"><pre><code>Get-FileHash .\E-Skwela-Setup.exe -Algorithm SHA256</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
                     <p><strong>Mac / Linux</strong></p>
-                    <div class="code"><pre><code>shasum -a 256 E-School*</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
+                    <div class="code"><pre><code>shasum -a 256 E-Skwela*</code></pre><button type="button" class="copy" data-i18n="install.copy"></button></div>
                     <p data-i18n="download.checksum_match"></p>
                 </div>
             </details>
@@ -500,7 +560,7 @@
 
 <footer class="site-footer">
     <div class="wrap footer-inner">
-        <div class="footer-brand"><img src="assets/logo.svg" alt="" width="28" height="28"><span class="brand-name">E-School <span class="brand-sep" aria-hidden="true">|</span> <span class="brand-fil" lang="tl">E-Skwela</span></span></div>
+        <div class="footer-brand"><img src="assets/logo.svg" alt="" width="28" height="28"><span class="brand-name"><span class="brand-main" lang="tl">E-Skwela</span> <span class="brand-sub">E-School</span></span></div>
         <p class="credit"><span data-i18n="footer.credit"></span> Charles Andrei Galvan · <a href="#install" data-i18n="install.help_btn"></a></p>
         <p data-i18n="footer.disclaimer"></p>
         <div class="footer-links">

@@ -6,15 +6,15 @@
     {
       "id": "windows",
       "label": "Windows",
-      "file": "E-School-Setup.exe",
-      "url": "https://github.com/Charles494-prog/SmartSchoolWebsite/releases/latest/download/E-School-Setup.exe",
+      "file": "E-Skwela-Setup.exe",
+      "url": "https://github.com/Charles494-prog/SmartSchoolWebsite/releases/latest/download/E-Skwela-Setup.exe",
       "size_mb": 28.5,
       "sha256": "b2eefddffef2efb5fa653b963c8064e727c77817d54b249ee944a46754806ffc"
     },
     {
       "id": "mac",
       "label": "Mac",
-      "file": "E-School.dmg",
+      "file": "E-Skwela.dmg",
       "url": "",
       "size_mb": null,
       "sha256": "[TODO: sha256]"
@@ -22,7 +22,7 @@
     {
       "id": "linux",
       "label": "Linux",
-      "file": "E-School.AppImage",
+      "file": "E-Skwela.AppImage",
       "url": "",
       "size_mb": null,
       "sha256": "[TODO: sha256]"
@@ -38,7 +38,7 @@
   ],
   "contact": {
     "_comment": "How large schools reach the developer for enterprise hosting. Use a mailto: or https: link.",
-    "url": "mailto:formalcharlesandreigalvan@gmail.com?subject=E-School%20enterprise%20hosting",
+    "url": "mailto:formalcharlesandreigalvan@gmail.com?subject=E-Skwela%20enterprise%20hosting",
     "label": "",
     "email": "formalcharlesandreigalvan@gmail.com",
     "phone": "09276179017"

@@ -19,8 +19,8 @@
         "tl": "Ang pangalan ng paaralan ninyo at ang kasalukuyang school year."
       },
       {
-        "en": "The school Wi-Fi set to “Private network” on the main computer and on every Windows computer that will use E-School.",
-        "tl": "Naka-“Private network” ang Wi-Fi ng paaralan sa main computer at sa bawat Windows computer na gagamit ng E-School."
+        "en": "The school Wi-Fi set to “Private network” on the main computer and on every Windows computer that will use E-Skwela.",
+        "tl": "Naka-“Private network” ang Wi-Fi ng paaralan sa main computer at sa bawat Windows computer na gagamit ng E-Skwela."
       }
     ],
     "time": {
@@ -31,8 +31,8 @@
   "steps": [
     {
       "title": {
-        "en": "Download and open E-School-Setup.exe",
-        "tl": "I-download at buksan ang E-School-Setup.exe"
+        "en": "Download and open E-Skwela-Setup.exe",
+        "tl": "I-download at buksan ang E-Skwela-Setup.exe"
       },
       "text": {
         "en": "If a blue “Windows protected your PC” box appears, click “More info”, then “Run anyway”.",
@@ -58,19 +58,19 @@
         "tl": "Sundin ang mga screen"
       },
       "text": {
-        "en": "The installer does the rest: it checks the computer, prepares the database and starts E-School. If it says the network is Public, click “Yes” to make it Private – other devices can't connect on a Public network.",
-        "tl": "Ang installer na ang bahala sa iba: tinitingnan nito ang computer, inihahanda ang database at sinisimulan ang E-School. Kapag sinabi nitong Public ang network, i-click ang “Yes” para gawing Private – hindi makakakonekta ang ibang device sa Public na network."
+        "en": "The installer does the rest: it checks the computer, prepares the database and starts E-Skwela. If it says the network is Public, click “Yes” to make it Private – other devices can't connect on a Public network.",
+        "tl": "Ang installer na ang bahala sa iba: tinitingnan nito ang computer, inihahanda ang database at sinisimulan ang E-Skwela. Kapag sinabi nitong Public ang network, i-click ang “Yes” para gawing Private – hindi makakakonekta ang ibang device sa Public na network."
       },
       "screenshot": ""
     },
     {
       "title": {
-        "en": "Open E-School on other devices",
-        "tl": "Buksan ang E-School sa ibang device"
+        "en": "Open E-Skwela on other devices",
+        "tl": "Buksan ang E-Skwela sa ibang device"
       },
       "text": {
-        "en": "Type the address it shows (like http://192.168.1.10:8000) in a browser on the same Wi-Fi. On every Windows computer that will use E-School, set that Wi-Fi to Private: Settings › Network & internet › Wi-Fi › your network › Private network.",
-        "tl": "I-type ang address na ipinapakita nito (gaya ng http://192.168.1.10:8000) sa browser na nasa parehong Wi-Fi. Sa bawat Windows computer na gagamit ng E-School, gawing Private ang Wi-Fi na iyon: Settings › Network & internet › Wi-Fi › ang network ninyo › Private network."
+        "en": "Type the address it shows (like http://192.168.1.10:8000) in a browser on the same Wi-Fi. On every Windows computer that will use E-Skwela, set that Wi-Fi to Private: Settings › Network & internet › Wi-Fi › your network › Private network.",
+        "tl": "I-type ang address na ipinapakita nito (gaya ng http://192.168.1.10:8000) sa browser na nasa parehong Wi-Fi. Sa bawat Windows computer na gagamit ng E-Skwela, gawing Private ang Wi-Fi na iyon: Settings › Network & internet › Wi-Fi › ang network ninyo › Private network."
       },
       "screenshot": "assets/steps/network-private.webp"
     },

@@ -1,5 +1,5 @@
 {
-  "_note": "Hosting and database recommendations by school size. Specs are recommendations, not prices – E-School itself is free. Each text has en and tl.",
+  "_note": "Hosting and database recommendations by school size. Specs are recommendations, not prices – E-Skwela itself is free. Each text has en and tl.",
   "tiers": [
     {
       "size": {
@@ -167,8 +167,8 @@
             "tl": "Patakbuhin ang installer"
           },
           "x": {
-            "en": "Choose “2) Online”, then “2) Shared hosting”, and type the database details. It uses a ready-made package (no Node.js needed), connects your domain's public_html folder to E-School (your old folder is kept as a backup) and adds the cron job.",
-            "tl": "Piliin ang “2) Online”, tapos “2) Shared hosting”, at i-type ang detalye ng database. Gumagamit ito ng ready-made package (hindi kailangan ng Node.js), ikinokonekta ang public_html ng domain sa E-School (itinatabi ang lumang folder bilang backup) at nagdadagdag ng cron job."
+            "en": "Choose “2) Online”, then “2) Shared hosting”, and type the database details. It uses a ready-made package (no Node.js needed), connects your domain's public_html folder to E-Skwela (your old folder is kept as a backup) and adds the cron job.",
+            "tl": "Piliin ang “2) Online”, tapos “2) Shared hosting”, at i-type ang detalye ng database. Gumagamit ito ng ready-made package (hindi kailangan ng Node.js), ikinokonekta ang public_html ng domain sa E-Skwela (itinatabi ang lumang folder bilang backup) at nagdadagdag ng cron job."
           },
           "command": "curl -fsSL https://raw.githubusercontent.com/Charles494-prog/SmartSchoolWebsite/main/install.sh | bash"
         },

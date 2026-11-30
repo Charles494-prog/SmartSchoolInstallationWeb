@@ -1,4 +1,4 @@
-/* E-School site: translations, data-driven sections, OS detection, copy buttons. No libraries. */
+/* E-Skwela site: translations, data-driven sections, OS detection, copy buttons. No libraries. */
 (() => {
     'use strict';
 
@@ -193,7 +193,7 @@
         const w = windowsRelease();
         $('#download-grid').replaceChildren(
             el('div', { class: 'dl dl-single' },
-                el('div', { class: 'dl-name', text: 'Windows · E-School-Setup.exe' }),
+                el('div', { class: 'dl-name', text: 'Windows · E-Skwela-Setup.exe' }),
                 windowsButton(false),
                 w && w.sha256 ? el('div', { class: 'dl-meta', text: `${t('download.sha')}: ${w.sha256}` }) : null),
             el('p', { class: 'dl-other' }, el('a', { href: '#advanced', text: t('download.other') })));

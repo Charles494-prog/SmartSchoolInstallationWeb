@@ -1,4 +1,4 @@
-/* E-School – story layer: reveals, counters, scroll-linked desk, day-in-the-life scenes, network toggle,
+/* E-Skwela – story layer: reveals, counters, scroll-linked desk, day-in-the-life scenes, network toggle,
    install timeline, typing code blocks, celebration, nav highlight, tilt and magnetic buttons. No libraries.
    Works with app.js: re-applies itself on the 'ss:rendered' event (language change re-renders sections). */
 (() => {
@@ -139,7 +139,7 @@
         setTimeout(tick, 250);
     }
     function enhanceInstall() {
-        once($$('#install .code code, #download .code code').filter((c) => !c.dataset.full && c.textContent), typeCode, { threshold: 0.6 });
+        once($$('#install .code code').filter((c) => !c.dataset.full && c.textContent), typeCode, { threshold: 0.6 });
         const last = $('#steps > li:last-child');
         if (last && !$('.done-badge', last)) {
             last.classList.add('celebrate');
