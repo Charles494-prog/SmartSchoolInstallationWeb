@@ -383,5 +383,19 @@
   "win.private": "Private network",
   "win.private_x": "Your device is discoverable on the network. Select this if you trust the people and devices on it.",
   "win.prev": "Previous step",
-  "win.next": "Next step"
+  "win.next": "Next step",
+  "nav.phone": "Phone",
+  "phone.title": "Get E-Skwela on your phone",
+  "phone.lead": "Students, parents and teachers can put E-Skwela on their phone's Home Screen. It opens full screen like an app. Nothing to download from a store.",
+  "phone.android_title": "Android (Chrome)",
+  "phone.a1": "Open your school's E-Skwela address in Chrome (ask the school office for it).",
+  "phone.a2": "Tap the ⋮ menu at the top right.",
+  "phone.a3": "Tap “Add to Home screen” or “Install app”.",
+  "phone.a4": "Tap “Install”. The school's icon appears on your Home Screen.",
+  "phone.ios_title": "iPhone (Safari)",
+  "phone.i1": "Open your school's E-Skwela address in Safari.",
+  "phone.i2": "Tap the Share button (the square with an arrow).",
+  "phone.i3": "Scroll down and tap “Add to Home Screen”.",
+  "phone.i4": "Tap “Add”. The school's icon appears on your Home Screen.",
+  "phone.note": "Your phone must be able to reach the school's server: on the school Wi-Fi for LAN mode, or anywhere with internet for Online mode. Without a connection, E-Skwela shows a “You're offline” screen with a Try again button."
 }

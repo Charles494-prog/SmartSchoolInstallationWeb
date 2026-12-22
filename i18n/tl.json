@@ -383,5 +383,19 @@
   "win.private": "Private network",
   "win.private_x": "Your device is discoverable on the network. Select this if you trust the people and devices on it.",
   "win.prev": "Nakaraang hakbang",
-  "win.next": "Susunod na hakbang"
+  "win.next": "Susunod na hakbang",
+  "nav.phone": "Telepono",
+  "phone.title": "Ilagay ang E-Skwela sa iyong telepono",
+  "phone.lead": "Puwedeng ilagay ng mga estudyante, magulang at guro ang E-Skwela sa Home Screen ng telepono. Bumubukas ito nang buong screen na parang app. Walang kailangang i-download sa store.",
+  "phone.android_title": "Android (Chrome)",
+  "phone.a1": "Buksan sa Chrome ang address ng E-Skwela ng inyong paaralan (itanong sa opisina ng paaralan).",
+  "phone.a2": "I-tap ang ⋮ menu sa kanang itaas.",
+  "phone.a3": "I-tap ang “Add to Home screen” o “Install app”.",
+  "phone.a4": "I-tap ang “Install”. Lalabas ang icon ng paaralan sa Home Screen.",
+  "phone.ios_title": "iPhone (Safari)",
+  "phone.i1": "Buksan sa Safari ang address ng E-Skwela ng inyong paaralan.",
+  "phone.i2": "I-tap ang Share button (parisukat na may arrow).",
+  "phone.i3": "Mag-scroll pababa at i-tap ang “Add to Home Screen”.",
+  "phone.i4": "I-tap ang “Add”. Lalabas ang icon ng paaralan sa Home Screen.",
+  "phone.note": "Kailangang maabot ng telepono ang server ng paaralan: nasa Wi-Fi ng paaralan para sa LAN mode, o kahit saan na may internet para sa Online mode. Kapag walang koneksiyon, ipapakita ng E-Skwela ang “Walang koneksiyon” na may Subukang muli."
 }
