@@ -31,8 +31,8 @@
   "steps": [
     {
       "title": {
-        "en": "Download and open E-Skwela-Setup.exe",
-        "tl": "I-download at buksan ang E-Skwela-Setup.exe"
+        "en": "Download and open SmartSchool-Setup.exe",
+        "tl": "I-download at buksan ang SmartSchool-Setup.exe"
       },
       "text": {
         "en": "If a blue “Windows protected your PC” box appears, click “More info”, then “Run anyway”.",

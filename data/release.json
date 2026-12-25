@@ -1,15 +1,15 @@
 {
   "_note": "Update for each release. Leave url empty to show 'Coming soon'. size is in megabytes. sha256 is the checksum of the exact file.",
-  "version": "0.1.0",
-  "date": "Nov 25, 2026",
+  "version": "0.2.0",
+  "date": "Dec 25, 2026",
   "platforms": [
     {
       "id": "windows",
       "label": "Windows",
-      "file": "E-Skwela-Setup.exe",
-      "url": "https://github.com/Charles494-prog/SmartSchoolWebsite/releases/latest/download/E-Skwela-Setup.exe",
-      "size_mb": 28.5,
-      "sha256": "b2eefddffef2efb5fa653b963c8064e727c77817d54b249ee944a46754806ffc"
+      "file": "SmartSchool-Setup.exe",
+      "url": "https://github.com/Charles494-prog/SmartSchoolWebsite/releases/latest/download/SmartSchool-Setup.exe",
+      "size_mb": 37.1,
+      "sha256": "e08529338546417711019e8b33a2af18f62f2e5a656366f895f886236c2b91ca"
     },
     {
       "id": "mac",
