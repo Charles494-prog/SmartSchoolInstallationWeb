@@ -17,6 +17,7 @@ data/photos.json           "Our schools" photo gallery (credit + license require
 data/install-steps.json    the install guide, per device, plus checklist and troubleshooting
 data/release.json          version, download links, file sizes, SHA-256 checksums
 assets/                    logo and images (SVG/WebP only)
+css/phone.css              the "Get E-Skwela on your phone" section and its drawings
 scripts/optimize-images.sh resize + convert images to WebP
 TRANSLATION_REVIEW.md      Tagalog strings a native speaker should check
 PHOTO_GUIDELINES.md        rules for photos, especially of children
@@ -62,6 +63,7 @@ Converts everything in `assets/evidence` and `assets/photos` to WebP, max 1200 p
 
 ## Release a new version
 Edit `data/release.json`: `version`, `date`, and for each platform `url`, `size_mb` and `sha256` (`Get-FileHash -Algorithm SHA256` on Windows, `shasum -a 256` on Mac/Linux). An empty `url` shows "Coming soon".
+The `android` entry feeds the "Download for Android" button. Leave `size_mb` as `null` and `sha256` empty to hide them until the final APK is ready.
 
 ## Deploy
 - **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / root.

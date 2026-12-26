@@ -7,8 +7,8 @@
         "tl": "Isang Windows 10 o 11 na computer na puwedeng nakabukas buong oras ng klase. Sapat na ang 4 GB na memory."
       },
       {
-        "en": "The school Wi-Fi router, if teachers will use their own phones or laptops.",
-        "tl": "Ang Wi-Fi router ng paaralan, kung gagamit ang mga guro ng sarili nilang cellphone o laptop."
+        "en": "The school Wi-Fi router, if teachers will use their own laptops.",
+        "tl": "Ang Wi-Fi router ng paaralan, kung gagamit ang mga guro ng sarili nilang laptop."
       },
       {
         "en": "Internet only for downloading. After that, it can work offline.",
@@ -38,7 +38,8 @@
         "en": "If a blue “Windows protected your PC” box appears, click “More info”, then “Run anyway”.",
         "tl": "Kapag may lumabas na asul na “Windows protected your PC”, i-click ang “More info”, tapos “Run anyway”."
       },
-      "screenshot": "assets/steps/step1-installer.webp"
+      "screenshot": "assets/steps/step1-installer.webp",
+      "screenshot_height": 938
     },
     {
       "title": {
@@ -50,7 +51,8 @@
         "tl": "“Online (web host)” – nag-a-apply ang mga pamilya mula sa bahay at may sariling account ang mga estudyante at magulang. “Offline sa Wi-Fi ng paaralan (LAN)” – staff ang gumagawa ng clerical na trabaho at sa campus lang ito nabubuksan."
       },
       "choose_help": true,
-      "screenshot": "assets/steps/step2-choose-mode.webp"
+      "screenshot": "assets/steps/step2-choose-mode.webp",
+      "screenshot_height": 1029
     },
     {
       "title": {
@@ -65,14 +67,15 @@
     },
     {
       "title": {
-        "en": "Open E-Skwela on other devices",
-        "tl": "Buksan ang E-Skwela sa ibang device"
+        "en": "Open E-Skwela on other computers",
+        "tl": "Buksan ang E-Skwela sa ibang computer"
       },
       "text": {
         "en": "Type the address it shows (like http://192.168.1.10:8000) in a browser on the same Wi-Fi. On every Windows computer that will use E-Skwela, set that Wi-Fi to Private: Settings › Network & internet › Wi-Fi › your network › Private network.",
         "tl": "I-type ang address na ipinapakita nito (gaya ng http://192.168.1.10:8000) sa browser na nasa parehong Wi-Fi. Sa bawat Windows computer na gagamit ng E-Skwela, gawing Private ang Wi-Fi na iyon: Settings › Network & internet › Wi-Fi › ang network ninyo › Private network."
       },
-      "screenshot": "assets/steps/network-private.webp"
+      "screenshot": "assets/steps/network-private.webp",
+      "screenshot_height": 192
     },
     {
       "title": {
@@ -83,7 +86,8 @@
         "en": "Enter your name, email and a strong password, then answer the short setup questions. Write the Superadmin email and password down and keep them safe – this account can't be recovered by anyone else.",
         "tl": "Ilagay ang pangalan mo, email at isang matibay na password, tapos sagutin ang maikling setup. Isulat ang email at password ng Superadmin at itago nang maayos – walang ibang makakabawi ng account na ito."
       },
-      "screenshot": "assets/steps/step5-superadmin.webp"
+      "screenshot": "assets/steps/step5-superadmin.webp",
+      "screenshot_height": 1543
     }
   ],
   "choose_help": {
@@ -216,8 +220,8 @@
   "troubleshooting": [
     {
       "q": {
-        "en": "Other devices can't open the address",
-        "tl": "Hindi mabuksan ng ibang device ang address"
+        "en": "Other computers can't open the address",
+        "tl": "Hindi mabuksan ng ibang computer ang address"
       },
       "a": {
         "en": "Check that the Wi-Fi is set to Private on the main computer (Settings › Network & internet › Wi-Fi › your network › Private network) – a Public network blocks other devices. Also make sure they are on the same Wi-Fi and that you typed the full address including the number after the colon (for example :8000).",

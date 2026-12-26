@@ -160,3 +160,8 @@
 /* Keep word notes inside the screen on phones */
 #hosting { overflow-x: clip; }
 .rq-tip { max-width: min(18rem, calc(100vw - 2.5rem)); }
+@media (max-width: 560px) {
+    .rq-words-list { position: relative; }
+    .rq-words-list li { position: static; }
+    .rq-words-list li .rq-tip, .rq-words-list li:nth-last-child(-n+2) .rq-tip { left: 0; right: auto; }
+}

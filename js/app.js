@@ -123,7 +123,8 @@
     function detectDevice() {
         const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
         const full = navigator.userAgent.toLowerCase();
-        if (/android|iphone|ipad/.test(full)) return null; // phones: let the user choose
+        if (full.includes('android')) return 'android';
+        if (/iphone|ipad|ipod/.test(full) || (ua.includes('mac') && navigator.maxTouchPoints > 1)) return 'ios';
         if (ua.includes('win')) return 'windows';
         if (ua.includes('mac')) return 'mac';
         if (ua.includes('linux') || ua.includes('x11')) return 'linux';
@@ -135,31 +136,54 @@
         const size = p && p.size_mb ? `${p.size_mb} MB` : null;
         return r && !isTodo(r.version) ? t('hero.file_info', { version: r.version, size: size || '' }).replace(/ · $/, '') : '';
     };
-    const windowsRelease = () => state.data.release?.platforms.find((p) => p.id === 'windows');
+    const platformRelease = (id) => state.data.release?.platforms.find((p) => p.id === id);
     const linuxCommand = () => state.data.install?.advanced.linux_command || '';
     const codeBlock = (cmd) => el('div', { class: 'code' }, el('pre', {}, el('code', { text: cmd })), el('button', { type: 'button', class: 'copy', text: t('install.copy') }));
 
-    function windowsButton(big = true) {
-        const w = windowsRelease(); const ready = w && w.url && !isTodo(w.url);
+    const DOWNLOADS = {
+        windows: { label: 'hero.download_windows', pending: 'hero.installer_note', about: 'download.file_name' },
+        android: { label: 'phone.download_android', pending: 'phone.apk_pending', from: 'phone.apk_from' },
+    };
+    function downloadButton(id, place) {
+        const { label, pending, about, from } = DOWNLOADS[id];
+        const p = platformRelease(id); const ready = Boolean(p?.url) && !isTodo(p.url);
         const icon = svg('<path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/>', 22);
+        const size = place === 'download' ? '' : ' btn-big';
+        const noteId = `dl-note-${id}-${place}`;
+        const soon = state.data.release ? ` – ${t('hero.coming_soon')}` : '';
+        const note = ready ? [fileInfo(p), from && t(from), about && place === 'hero' && p.file].filter(Boolean).join(' · ') : t(state.data.release ? pending : 'download.load_failed');
         return el('div', { class: 'dl-main' },
-            ready ? el('a', { class: 'btn btn-primary' + (big ? ' btn-big' : ''), href: w.url, rel: 'noopener' }, icon, el('span', { text: t('hero.download_windows') }))
-                : el('button', { class: 'btn btn-primary btn-disabled' + (big ? ' btn-big' : ''), type: 'button', disabled: '', 'aria-describedby': 'dl-note' }, icon, el('span', { text: `${t('hero.download_windows')} – ${t('hero.coming_soon')}` })),
-            el('p', { class: 'dl-note', id: big ? 'dl-note' : null, text: ready ? fileInfo(w) : t('hero.installer_note') }));
+            ready ? el('a', { class: 'btn btn-primary' + size, href: p.url, rel: 'noopener', 'aria-describedby': noteId }, icon, el('span', { text: t(label) }))
+                : el('button', { class: 'btn btn-primary btn-disabled' + size, type: 'button', disabled: '', 'aria-describedby': noteId }, icon, el('span', { text: t(label) + soon })),
+            el('p', { class: 'dl-note', id: noteId, text: note }),
+            ready && about && place !== 'hero' ? el('p', { class: 'dl-note', text: t(about) }) : null);
     }
 
-    // Hero: ONE main action. Windows (and phones/unknown) → the .exe; Linux/Mac → the one-command install.
     function renderHero() {
         const box = $('#hero-download'); if (!box) return;
-        if (state.device === 'linux' || state.device === 'mac') {
+        const phoneLink = $('#hero-phone');
+        const schoolPc = () => el('a', { href: '#download', class: 'small-link hero-school-pc', text: t('hero.school_pc') });
+        phoneLink.hidden = state.device === 'ios';
+        if (state.device === 'android') {
+            phoneLink.href = '#phone-android'; phoneLink.textContent = t('hero.phone_steps');
+            box.replaceChildren(downloadButton('android', 'hero'), schoolPc());
+        } else if (state.device === 'ios') {
+            box.replaceChildren(el('a', { class: 'btn btn-primary btn-big', href: '#phone-iphone', text: t('hero.iphone_steps') }), schoolPc());
+        } else if (state.device === 'linux' || state.device === 'mac') {
             box.replaceChildren(el('div', { class: 'hero-linux' },
                 el('p', { class: 'hero-linux-title', text: t('hero.linux_title') }),
                 codeBlock(linuxCommand()),
                 el('p', { class: 'dl-note', text: t('hero.linux_note') }),
                 el('a', { href: '#download', class: 'small-link', text: t('hero.windows_too') })));
         } else {
-            box.replaceChildren(windowsButton(true));
+            box.replaceChildren(downloadButton('windows', 'hero'));
         }
+    }
+
+    function renderPhone() {
+        const a = platformRelease('android');
+        $('#phone-android-download').replaceChildren(downloadButton('android', 'phone'),
+            ...(a?.url && a.sha256 && !isTodo(a.sha256) ? [el('p', { class: 'ph-sha', text: `${t('download.sha')}: ${a.sha256}` })] : []));
     }
 
     // Windows 11 "set Wi-Fi to Private" walkthrough, drawn in HTML/CSS (no screenshots, no logos).
@@ -228,7 +252,7 @@
                 s.command ? codeBlock(s.command) : null,
                 s.mock === 'win-private' ? winMock() : null,
                 s.screenshot === undefined ? null : (s.screenshot
-                    ? el('div', { class: 'shot' }, el('img', { src: s.screenshot, alt: pick(s.title), loading: 'lazy', width: 1200, height: 750 }))
+                    ? el('div', { class: 'shot' }, el('img', { src: s.screenshot, alt: pick(s.title), loading: 'lazy', width: 1200, height: s.screenshot_height || 750 }))
                     : el('div', { class: 'shot', text: t('install.screenshot') }))));
         $('#steps').replaceChildren(...d.steps.map(stepItem));
         $('#linux-cmd').textContent = linuxCommand();
@@ -237,15 +261,17 @@
     }
 
     function renderDownloads() {
-        const r = state.data.release; if (!r) return;
-        $('#release-version').textContent = r.version;
-        $('#release-date').textContent = r.date;
-        const w = windowsRelease();
+        const r = state.data.release;
+        $('#release-line').hidden = !r;
+        $('#release-version').textContent = r?.version ?? '';
+        $('#release-date').textContent = r?.date ?? '';
+        const w = platformRelease('windows');
         $('#download-grid').replaceChildren(
             el('div', { class: 'dl dl-single' },
                 el('div', { class: 'dl-name', text: 'Windows · SmartSchool-Setup.exe' }),
-                windowsButton(false),
+                downloadButton('windows', 'download'),
                 w && w.sha256 ? el('div', { class: 'dl-meta', text: `${t('download.sha')}: ${w.sha256}` }) : null),
+            el('p', { class: 'dl-other' }, el('a', { href: '#phone', text: t('hero.phone_link') })),
             el('p', { class: 'dl-other' }, el('a', { href: '#advanced', text: t('download.other') })));
     }
 
@@ -271,7 +297,7 @@
             info.replaceChildren(el('a', { href: `mailto:${c.email}`, text: c.email }), document.createTextNode(` · ${t('install.help_phone')}: `), el('a', { href: `tel:${c.phone}`, text: c.phone })); }
     }
 
-    function renderAll() { renderContact(); renderHosting(); renderHero(); renderStats(); renderEvidence(); renderPhotos(); renderInstall(); renderDownloads(); }
+    function renderAll() { renderContact(); renderHosting(); renderHero(); renderStats(); renderEvidence(); renderPhotos(); renderInstall(); renderDownloads(); renderPhone(); }
 
     // ---------- copy buttons (event delegation, works for rendered steps too) ----------
     const toast = (msg) => { const n = $('#toast'); n.textContent = msg; n.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => n.classList.remove('show'), 1800); };
@@ -294,6 +320,18 @@
             try { state.data[k] = await getJSON(url); } catch (err) { console.error('[data] could not load', url, err); }
         }));
         await setLang(initialLang());
+        await goToLinkedSection();
+    }
+    async function goToLinkedSection() {
+        const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!target) return;
+        const follow = new ResizeObserver(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
+        const stop = () => follow.disconnect();
+        ['wheel', 'touchstart', 'keydown', 'pointerdown', 'hashchange'].forEach((name) => addEventListener(name, stop, { once: true, passive: true }));
+        follow.observe(document.body);
+        await document.fonts.ready;
+        if (document.readyState !== 'complete') await new Promise((done) => { addEventListener('load', done, { once: true }); });
+        setTimeout(stop, 5000);
     }
     start().catch((err) => console.error(err));
 })();
